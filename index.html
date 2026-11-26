@@ -1,0 +1,2886 @@
+<!DOCTYPE html>
+<html lang="en" data-script="tc">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="sticker">
+  <title>The Most Common Chinese Vocabulary — Interactive Learning Studio</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=Noto+Sans+SC:wght@500;700;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --tertiary: #0096cc;
+      --error: #c53030;
+      --on-error: #ffffff;
+      --error-container: #fee2e2;
+
+      /* Semantic */
+      --positive: #15803d;
+      --on-positive: #ffffff;
+      --positive-container: #dcfce7;
+      --warning: #b45309;
+      --warning-container: #fef3c7;
+
+      /* Focus */
+      --focus: #c2207f;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts */
+      --font-headline: 'DM Sans', 'Noto Sans TC', 'Noto Sans SC', sans-serif;
+      --font-body: 'DM Sans', 'Noto Sans TC', 'Noto Sans SC', sans-serif;
+      --font-label: 'DM Sans', 'Noto Sans TC', 'Noto Sans SC', sans-serif;
+      --font-zh: 'Noto Sans TC', 'Noto Sans SC', 'DM Sans', sans-serif;
+
+      /* Type scale (Dashboard / Explorer) */
+      --display-size: clamp(1.85rem, 1.4rem + 1.6vw, 2.65rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.18);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.3);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.18);
+      --shadow-grape-deep: 0 10px 26px rgb(124 82 170 / 0.28);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.18);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    html[data-script="sc"] {
+      --font-zh: 'Noto Sans SC', 'Noto Sans TC', 'DM Sans', sans-serif;
+    }
+
+    .zh-inline {
+      font-family: var(--font-zh);
+      letter-spacing: 0;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Top Bar & Hero Header */
+    .site-header {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg) 0;
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-inline-start: var(--space-sm);
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-zh);
+      font-weight: 900;
+      font-size: 1.15rem;
+      box-shadow: var(--shadow-pink);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--on-surface);
+      letter-spacing: -0.02em;
+    }
+
+    .nav-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Segmented controls */
+    .segmented {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-container-high);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-full);
+      gap: var(--space-xs);
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: 0.875rem;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 40px;
+      border-radius: var(--rounded-full);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-in-out),
+                  color var(--dur-short) var(--ease-in-out),
+                  transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .seg-btn:hover {
+      transform: var(--pop-scale);
+      color: var(--on-surface);
+    }
+
+    .seg-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .seg-btn.secondary-active.active {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    /* Hero Panel */
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      margin-bottom: var(--space-md);
+    }
+
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .hero-zh-subtitle {
+      font-family: var(--font-zh);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: 0 0 var(--space-sm);
+      letter-spacing: 0;
+    }
+
+    .hero-desc {
+      margin: 0 0 var(--space-lg);
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      line-height: 1.65;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-lg);
+      min-height: 44px;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-in-out);
+    }
+
+    .btn:hover { transform: var(--pop-scale); }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover { box-shadow: var(--shadow-grape-deep); }
+
+    .btn-quiet {
+      background: var(--surface-container);
+      color: var(--primary);
+    }
+    .btn-quiet:hover {
+      background: var(--surface-container-high);
+    }
+
+    .btn-outline {
+      background: var(--surface-container-low);
+      color: var(--secondary);
+      box-shadow: 0 0 0 2px var(--secondary);
+    }
+
+    /* KPI Grid in Hero */
+    .kpi-stack {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .kpi-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .kpi-card.wide {
+      grid-column: 1 / -1;
+    }
+
+    .kpi-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .kpi-value {
+      font-weight: 900;
+      font-size: 1.75rem;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .kpi-value.accent { color: var(--primary); }
+    .kpi-value.grape { color: var(--secondary); }
+
+    .kpi-caption {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Lollipop Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      width: 0%;
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Main Layout */
+    .page-grid {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1320px;
+      margin: 0 auto;
+      align-items: start;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Sidebar Directory */
+    .directory-aside {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .aside-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .aside-title {
+      font-weight: 800;
+      font-size: 1.0625rem;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .unit-list {
+      display: grid;
+      gap: var(--space-xs);
+      max-height: 740px;
+      overflow-y: auto;
+      padding-inline-end: var(--space-xs);
+    }
+
+    .unit-nav-btn {
+      border: none;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded-full);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-in-out),
+                  transform var(--dur-short) var(--ease-bounce);
+    }
+
+    .unit-nav-btn:hover {
+      background: var(--surface-container);
+      transform: var(--pop-scale);
+    }
+
+    .unit-nav-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .unit-nav-label {
+      display: grid;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .unit-nav-en {
+      font-weight: 700;
+      font-size: 0.875rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .unit-nav-zh {
+      font-family: var(--font-zh);
+      font-size: 0.78rem;
+      opacity: 0.85;
+      letter-spacing: 0;
+    }
+
+    .unit-pill-count {
+      font-size: 0.75rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      padding: 2px 10px;
+      border-radius: var(--rounded-full);
+      flex-shrink: 0;
+    }
+
+    .unit-nav-btn.active .unit-pill-count {
+      background: var(--surface-container-low);
+      color: var(--primary);
+    }
+
+    /* Mobile Category Strip (shown on <= 960px) */
+    .mobile-directory {
+      display: none;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-md);
+      gap: var(--space-sm);
+    }
+
+    .mobile-unit-select-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .mobile-pills-scroll {
+      display: flex;
+      gap: var(--space-sm);
+      overflow-x: auto;
+      padding-bottom: var(--space-xs);
+    }
+
+    .mobile-pill {
+      border: none;
+      white-space: nowrap;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .mobile-pill.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Main Workspace */
+    .workspace {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    /* Search & Filter Toolbar Card */
+    .toolbar-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .toolbar-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .pill-input, .pill-select {
+      width: 100%;
+      min-height: 44px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      border: 2px solid var(--outline);
+      padding: var(--space-sm) var(--space-lg);
+      color: var(--on-surface);
+      font-weight: 500;
+      transition: box-shadow var(--dur-micro) var(--ease-in-out),
+                  background-color var(--dur-micro) var(--ease-in-out);
+    }
+
+    .pill-select {
+      padding-inline-end: var(--space-xl);
+    }
+
+    .pill-input:focus, .pill-select:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px var(--primary-container);
+      background: var(--surface-container-low);
+    }
+
+    .study-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .chip-toggle {
+      border: none;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 40px;
+      font-size: 0.875rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-in-out);
+    }
+
+    .chip-toggle:hover { transform: var(--pop-scale); }
+    .chip-toggle.active {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    /* Unit Banner */
+    .unit-banner {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg) var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .unit-title-wrap {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .unit-kicker {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--secondary);
+    }
+
+    .unit-heading {
+      margin: 0;
+      font-size: var(--headline-size);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .unit-heading .zh-head {
+      font-family: var(--font-zh);
+      color: var(--primary);
+      letter-spacing: 0;
+    }
+
+    .unit-banner-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Vocabulary Card Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .vocab-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .vocab-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .vocab-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+
+    .vocab-card:hover {
+      transform: var(--lift);
+    }
+
+    .vocab-card.mastered {
+      background: color-mix(in srgb, var(--positive-container) 35%, var(--surface-container-low));
+    }
+
+    .vocab-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .vocab-unit-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 3px 10px;
+      border-radius: var(--rounded-full);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .speak-btn {
+      border: none;
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--primary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-in-out);
+    }
+
+    .speak-btn:hover {
+      transform: var(--pop-scale);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .vocab-body {
+      display: grid;
+      gap: var(--space-xs);
+      padding: var(--space-xs) 0;
+    }
+
+    .zh-word {
+      font-family: var(--font-zh);
+      font-weight: 700;
+      font-size: clamp(1.85rem, 1.5rem + 1vw, 2.35rem);
+      line-height: 1.2;
+      color: var(--on-surface);
+      letter-spacing: 0;
+      word-break: keep-all;
+    }
+
+    .pinyin-word {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .english-word {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .concealed-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border: none;
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+      border-radius: var(--rounded-full);
+      padding: 4px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      width: fit-content;
+    }
+
+    .vocab-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .master-btn {
+      border: none;
+      width: 100%;
+      min-height: 40px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-in-out);
+    }
+
+    .master-btn:hover {
+      transform: var(--pop-scale);
+      background: var(--surface-container-high);
+    }
+
+    .master-btn.is-mastered {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+
+    /* Interactive Quiz Panels (Unit Mini-Quiz & Comprehensive Review) */
+    .quiz-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .quiz-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .quiz-title {
+      margin: 0;
+      font-size: var(--headline-size);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .quiz-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .badge-pill.grape {
+      background: var(--surface-container);
+      color: var(--secondary);
+      box-shadow: 0 0 0 1.5px var(--secondary);
+    }
+
+    .question-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-sm);
+      justify-items: start;
+    }
+
+    .question-type-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--secondary);
+    }
+
+    .question-prompt-zh {
+      font-family: var(--font-zh);
+      font-weight: 900;
+      font-size: clamp(2.1rem, 1.6rem + 1.5vw, 3rem);
+      line-height: 1.15;
+      color: var(--on-surface);
+      letter-spacing: 0;
+    }
+
+    .question-prompt-en {
+      font-weight: 800;
+      font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.85rem);
+      color: var(--on-surface);
+    }
+
+    .question-subhint {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .option-btn {
+      border: none;
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-pink);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      min-height: 60px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-weight: 700;
+      font-size: 1rem;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-in-out);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      box-shadow: var(--shadow-pink-deep);
+    }
+
+    .option-btn:disabled { cursor: default; }
+
+    .option-btn .zh-opt {
+      font-family: var(--font-zh);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .option-btn.correct {
+      background: var(--positive-container);
+      color: var(--positive);
+      box-shadow: 0 0 0 2px var(--positive);
+    }
+
+    .option-btn.wrong {
+      background: var(--error-container);
+      color: var(--error);
+      box-shadow: 0 0 0 2px var(--error);
+    }
+
+    .quiz-feedback {
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      font-weight: 700;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .quiz-feedback.correct {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+
+    .quiz-feedback.wrong {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Review Setup & Results Table */
+    .review-controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .summary-table-wrap {
+      overflow-x: auto;
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+    }
+
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .summary-table th {
+      text-align: left;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .summary-table td {
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 600;
+    }
+
+    .summary-table tr:nth-child(even) td {
+      background: var(--surface-container);
+    }
+
+    /* Status inline toast */
+    .inline-notice {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: 0.875rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Unit Directory Grid (Overview) */
+    .directory-overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .directory-tile {
+      border: none;
+      text-align: left;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-md) var(--space-lg);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .directory-tile:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .directory-tile:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+    .directory-tile:hover { transform: var(--lift); }
+
+    .directory-tile-zh {
+      font-family: var(--font-zh);
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--primary);
+      letter-spacing: 0;
+    }
+
+    .directory-tile-en {
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+
+    .directory-tile-meta {
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    /* Empty state */
+    .empty-state {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-2xl) var(--space-xl);
+      text-align: left;
+      display: grid;
+      gap: var(--space-md);
+      justify-items: start;
+    }
+
+    /* Footer */
+    .site-footer {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .hero-panel {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .page-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .directory-aside {
+        display: none;
+      }
+      .mobile-directory {
+        display: grid;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .site-header {
+        padding: var(--space-md) var(--space-sm) 0;
+      }
+      .page-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-sm);
+      }
+      aside { display: none; }
+      .hero-panel, .quiz-panel, .unit-banner {
+        padding: var(--space-lg);
+      }
+      .toolbar-top {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .options-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .kpi-stack {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="top-nav" aria-label="Primary controls">
+      <div class="brand-group">
+        <span class="brand-badge" id="brand-glyph" aria-hidden="true">詞</span>
+        <span class="brand-title">Chinese Vocabulary Studio</span>
+      </div>
+
+      <div class="nav-controls">
+        <div class="segmented" role="group" aria-label="Chinese script selector">
+          <button type="button" class="seg-btn active" id="btn-script-tc" onclick="setScriptMode('tc')">
+            <span class="zh-inline">繁體中文</span> Traditional
+          </button>
+          <button type="button" class="seg-btn" id="btn-script-sc" onclick="setScriptMode('sc')">
+            <span class="zh-inline">简体中文</span> Simplified
+          </button>
+        </div>
+
+        <div class="segmented" role="group" aria-label="Workspace mode selector">
+          <button type="button" class="seg-btn secondary-active active" id="btn-mode-units" onclick="setAppMode('units')">
+            <i data-lucide="book-open" aria-hidden="true"></i>
+            Vocabulary Units
+          </button>
+          <button type="button" class="seg-btn secondary-active" id="btn-mode-review" onclick="setAppMode('review')">
+            <i data-lucide="sparkles" aria-hidden="true"></i>
+            <span id="nav-review-label">Comprehensive Review · 總複習</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <section class="hero-panel" aria-labelledby="hero-title">
+      <div>
+        <span class="kicker" id="hero-kicker">23 Everyday Themes · 349 Core Words</span>
+        <h1 class="display" id="hero-title">The Most <em>Common</em> Chinese Vocabulary</h1>
+        <p class="hero-zh-subtitle" id="hero-zh-subtitle">最常用中文詞彙 — A curated collection of the most common Chinese vocabulary for learners</p>
+        <p class="hero-desc">
+          Explore essential everyday Mandarin words organized across 23 practical topics—from family and daily routines to food, travel, and school subjects. Toggle seamlessly between Traditional and Simplified Chinese, practice pronunciation, test yourself with unit mini-quizzes, and challenge your memory in the Comprehensive Review.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" onclick="jumpToActiveUnit()">
+            <i data-lucide="layers" aria-hidden="true"></i>
+            Start Studying Units
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="setAppMode('review')">
+            <i data-lucide="trophy" aria-hidden="true"></i>
+            <span id="hero-review-btn-label">Comprehensive Review (總複習)</span>
+          </button>
+          <button type="button" class="btn btn-quiet" onclick="showAllDirectory()">
+            <i data-lucide="grid" aria-hidden="true"></i>
+            Browse All 23 Categories
+          </button>
+        </div>
+      </div>
+
+      <div class="kpi-stack" aria-label="Learning progress summary">
+        <div class="kpi-card wide">
+          <span class="kpi-label">Mastery Progress</span>
+          <span class="kpi-value accent" id="kpi-mastered-count">0 / 349</span>
+          <span class="kpi-caption" id="kpi-mastered-pct">0% of core vocabulary marked as learned</span>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="kpi-progress-bar"></div>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Active Script</span>
+          <span class="kpi-value grape" id="kpi-script-val">繁體</span>
+          <span class="kpi-caption" id="kpi-script-sub">Traditional Chinese</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Quiz Accuracy</span>
+          <span class="kpi-value" id="kpi-accuracy-val">—</span>
+          <span class="kpi-caption" id="kpi-accuracy-sub">0 questions answered</span>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <div class="page-grid">
+    <!-- Desktop Category Directory Sidebar -->
+    <aside class="directory-aside" aria-label="Vocabulary Category Directory">
+      <div class="aside-header">
+        <h2 class="aside-title" id="aside-dir-title">Category Directory (23)</h2>
+        <button type="button" class="chip-toggle" onclick="showAllDirectory()" title="View all 23 units overview">All</button>
+      </div>
+      <div class="unit-list" id="desktop-unit-list"></div>
+    </aside>
+
+    <main class="workspace" id="main-workspace">
+      <!-- Mobile & Tablet Responsive Directory -->
+      <section class="mobile-directory" aria-label="Quick category jump">
+        <div class="mobile-unit-select-row">
+          <div class="field-group" style="flex: 1 1 220px;">
+            <label class="field-label" for="mobile-unit-select">Jump to Vocabulary Unit</label>
+            <select id="mobile-unit-select" class="pill-select" onchange="selectUnitFromDropdown(this.value)"></select>
+          </div>
+          <button type="button" class="btn btn-quiet" onclick="showAllDirectory()">All 23 Units</button>
+        </div>
+        <div class="mobile-pills-scroll" id="mobile-unit-pills"></div>
+      </section>
+
+      <!-- UNITS STUDY VIEW -->
+      <div id="view-units" class="workspace">
+        <!-- Search & Study Mode Toolbar -->
+        <section class="toolbar-card" aria-label="Search and display options">
+          <div class="toolbar-top">
+            <div class="field-group">
+              <label class="field-label" for="vocab-search-input">Search All 349 Words (Chinese, Pinyin, or English)</label>
+              <input type="search" id="vocab-search-input" class="pill-input" oninput="handleSearchInput(this.value)" placeholder="Try: apple, xuéxiào, 公園, cat…">
+            </div>
+            <button type="button" class="btn btn-quiet hidden" id="btn-clear-search" onclick="clearSearch()">
+              <i data-lucide="x" aria-hidden="true"></i>
+              Clear Search
+            </button>
+          </div>
+
+          <div class="study-toggles" role="group" aria-label="Study flashcard options">
+            <span class="field-label" style="margin-inline-end: var(--space-xs);">Study Aid:</span>
+            <button type="button" class="chip-toggle" id="toggle-hide-pinyin" onclick="toggleStudyOption('hidePinyin')">
+              <i data-lucide="eye-off" aria-hidden="true"></i>
+              Hide Pinyin
+            </button>
+            <button type="button" class="chip-toggle" id="toggle-hide-english" onclick="toggleStudyOption('hideEnglish')">
+              <i data-lucide="eye-off" aria-hidden="true"></i>
+              Hide English
+            </button>
+            <button type="button" class="chip-toggle" id="toggle-unmastered" onclick="toggleStudyOption('unmasteredOnly')">
+              <i data-lucide="filter" aria-hidden="true"></i>
+              Unmastered Only
+            </button>
+            <span id="speech-status-note" class="inline-notice hidden" role="status"></span>
+          </div>
+        </section>
+
+        <!-- All 23 Categories Overview Grid (shown when directory overview toggled) -->
+        <section id="all-directory-section" class="hidden" aria-labelledby="all-dir-heading">
+          <div class="unit-banner" style="margin-bottom: var(--space-lg);">
+            <div class="unit-title-wrap">
+              <span class="unit-kicker">Full Curriculum Map</span>
+              <h2 class="unit-heading" id="all-dir-heading">All 23 Vocabulary Units <span class="zh-head" id="all-dir-zh">全部單元</span></h2>
+            </div>
+            <button type="button" class="btn btn-quiet" onclick="closeAllDirectory()">Back to Active Unit</button>
+          </div>
+          <div class="directory-overview-grid" id="all-directory-grid"></div>
+        </section>
+
+        <!-- Active Unit Banner -->
+        <section class="unit-banner" id="active-unit-banner" aria-labelledby="active-unit-title">
+          <div class="unit-title-wrap">
+            <span class="unit-kicker" id="active-unit-kicker">Unit 1 of 23 · 16 Words</span>
+            <h2 class="unit-heading" id="active-unit-title">
+              <span id="active-unit-en">Places</span>
+              <span class="zh-head" id="active-unit-zh">地點</span>
+            </h2>
+          </div>
+          <div class="unit-banner-actions">
+            <button type="button" class="btn btn-quiet" onclick="navigateUnit(-1)" aria-label="Previous vocabulary unit">
+              <i data-lucide="arrow-left" aria-hidden="true"></i>
+              Prev
+            </button>
+            <button type="button" class="btn btn-quiet" onclick="navigateUnit(1)" aria-label="Next vocabulary unit">
+              Next
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="btn btn-primary" id="btn-launch-unit-quiz" onclick="toggleUnitQuiz()">
+              <i data-lucide="help-circle" aria-hidden="true"></i>
+              Unit Mini-Quiz
+            </button>
+          </div>
+        </section>
+
+        <!-- Unit Interactive Mini-Quiz Panel -->
+        <section class="quiz-panel hidden" id="unit-quiz-section" aria-labelledby="unit-quiz-heading"></section>
+
+        <!-- Vocabulary Cards Grid -->
+        <section aria-label="Vocabulary flashcards">
+          <div class="card-grid" id="vocab-cards-grid"></div>
+          <div class="empty-state hidden" id="vocab-empty-state">
+            <h3 style="margin: 0;">No matching vocabulary found</h3>
+            <p style="margin: 0; color: var(--on-surface-variant);">Try clearing your search query or turning off the "Unmastered Only" filter to view all words in this unit.</p>
+            <button type="button" class="btn btn-primary" onclick="resetFilters()">Show All Words</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- COMPREHENSIVE REVIEW VIEW -->
+      <section id="view-review" class="quiz-panel hidden" aria-labelledby="review-main-title">
+        <div class="quiz-header">
+          <div>
+            <span class="unit-kicker" id="review-kicker">Cross-Category Challenge · 23 Units</span>
+            <h2 class="quiz-title" id="review-main-title">Comprehensive Review <span class="zh-inline" id="review-title-zh" style="color: var(--primary);">總複習</span></h2>
+          </div>
+          <button type="button" class="btn btn-quiet" onclick="setAppMode('units')">
+            <i data-lucide="arrow-left" aria-hidden="true"></i>
+            Back to Vocabulary Units
+          </button>
+        </div>
+
+        <div id="review-setup-panel">
+          <p style="margin: 0 0 var(--space-md); color: var(--on-surface-variant); max-width: 65ch;">
+            Pull randomized questions across all 349 vocabulary words in all 23 categories. Mix Chinese-to-English, Pinyin tone matching, and English-to-Chinese recognition in one session.
+          </p>
+          <div class="review-controls-grid">
+            <div class="field-group">
+              <label class="field-label" for="review-count-select">Number of Questions</label>
+              <select id="review-count-select" class="pill-select">
+                <option value="10">10 Questions (Quick Sprint)</option>
+                <option value="20" selected>20 Questions (Standard Review)</option>
+                <option value="30">30 Questions (Deep Mastery)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="review-type-select">Question Format</label>
+              <select id="review-type-select" class="pill-select">
+                <option value="mixed" selected>Mixed (CN→EN, Pinyin, EN→CN)</option>
+                <option value="cn-en">Chinese → English Meaning</option>
+                <option value="pinyin">Pinyin &amp; Tone Matching</option>
+                <option value="en-cn">English → Chinese Characters</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="review-scope-select">Word Pool</label>
+              <select id="review-scope-select" class="pill-select">
+                <option value="all" selected>All 349 Words (23 Units)</option>
+                <option value="unmastered">Focus on Unmastered Words</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="startComprehensiveReview()">
+              <i data-lucide="play" aria-hidden="true"></i>
+              Start Review Quiz
+            </button>
+          </div>
+        </div>
+
+        <div id="review-active-panel" class="hidden" style="display: grid; gap: var(--space-lg);"></div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <span>The Most Common Chinese Vocabulary (<span id="footer-zh-name">最常用中文詞彙</span>) — 349 Core Words across 23 Categories</span>
+    <div class="footer-actions">
+      <button type="button" class="btn btn-quiet" onclick="exportStudySheet()">
+        <i data-lucide="download" aria-hidden="true"></i>
+        Export Vocabulary CSV
+      </button>
+      <button type="button" class="btn btn-quiet" id="btn-reset-progress" onclick="resetProgress(this)">
+        <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+        Reset Progress
+      </button>
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // VOCABULARY DATASET — 23 Categories, 349 Words
+    // =========================================================================
+    const VOCAB_UNITS = [
+      {
+        id: `places`,
+        en: `Places`,
+        tc: `地點`,
+        sc: `地点`,
+        words: [
+          { id: `p1`, tc: `學校`, sc: `学校`, py: `xuéxiào`, en: `School` },
+          { id: `p2`, tc: `家`, sc: `家`, py: `jiā`, en: `Home` },
+          { id: `p3`, tc: `公園`, sc: `公园`, py: `gōngyuán`, en: `Park` },
+          { id: `p4`, tc: `圖書館`, sc: `图书馆`, py: `túshūguǎn`, en: `Library` },
+          { id: `p5`, tc: `醫院`, sc: `医院`, py: `yīyuàn`, en: `Hospital` },
+          { id: `p6`, tc: `超市`, sc: `超市`, py: `chāoshì`, en: `Supermarket` },
+          { id: `p7`, tc: `餐廳`, sc: `餐厅`, py: `cāntīng`, en: `Restaurant` },
+          { id: `p8`, tc: `銀行`, sc: `银行`, py: `yínháng`, en: `Bank` },
+          { id: `p9`, tc: `郵局`, sc: `邮局`, py: `yóujú`, en: `Post office` },
+          { id: `p10`, tc: `警察局`, sc: `警察局`, py: `jǐngchájú`, en: `Police station` },
+          { id: `p11`, tc: `電影院`, sc: `电影院`, py: `diànyǐngyuàn`, en: `Movie theater` },
+          { id: `p12`, tc: `動物園`, sc: `动物园`, py: `dòngwùyuán`, en: `Zoo` },
+          { id: `p13`, tc: `博物館`, sc: `博物馆`, py: `bówùguǎn`, en: `Museum` },
+          { id: `p14`, tc: `機場`, sc: `机场`, py: `jīchǎng`, en: `Airport` },
+          { id: `p15`, tc: `車站`, sc: `车站`, py: `chēzhàn`, en: `Station` },
+          { id: `p16`, tc: `書店`, sc: `书店`, py: `shūdiàn`, en: `Bookstore` }
+        ]
+      },
+      {
+        id: `family`,
+        en: `Family`,
+        tc: `我的家人`,
+        sc: `我的家人`,
+        words: [
+          { id: `f1`, tc: `爸爸`, sc: `爸爸`, py: `bàba`, en: `Dad` },
+          { id: `f2`, tc: `媽媽`, sc: `妈妈`, py: `māma`, en: `Mom` },
+          { id: `f3`, tc: `哥哥`, sc: `哥哥`, py: `gēge`, en: `Older brother` },
+          { id: `f4`, tc: `弟弟`, sc: `弟弟`, py: `dìdi`, en: `Younger brother` },
+          { id: `f5`, tc: `姐姐`, sc: `姐姐`, py: `jiějie`, en: `Older sister` },
+          { id: `f6`, tc: `妹妹`, sc: `妹妹`, py: `mèimei`, en: `Younger sister` },
+          { id: `f7`, tc: `爺爺`, sc: `爷爷`, py: `yéye`, en: `Grandpa (paternal)` },
+          { id: `f8`, tc: `奶奶`, sc: `奶奶`, py: `nǎinai`, en: `Grandma (paternal)` },
+          { id: `f9`, tc: `外公`, sc: `外公`, py: `wàigōng`, en: `Grandpa (maternal)` },
+          { id: `f10`, tc: `外婆`, sc: `外婆`, py: `wàipó`, en: `Grandma (maternal)` },
+          { id: `f11`, tc: `叔叔`, sc: `叔叔`, py: `shūshu`, en: `Uncle` },
+          { id: `f12`, tc: `阿姨`, sc: `阿姨`, py: `āyí`, en: `Aunt` },
+          { id: `f13`, tc: `堂哥`, sc: `堂哥`, py: `tánggē`, en: `Older male cousin` },
+          { id: `f14`, tc: `表妹`, sc: `表妹`, py: `biǎomèi`, en: `Younger female cousin` },
+          { id: `f15`, tc: `寶寶`, sc: `宝宝`, py: `bǎobǎo`, en: `Baby` },
+          { id: `f16`, tc: `家人`, sc: `家人`, py: `jiārén`, en: `Family members` }
+        ]
+      },
+      {
+        id: `body`,
+        en: `Body Parts`,
+        tc: `身體部位`,
+        sc: `身体部位`,
+        words: [
+          { id: `b1`, tc: `頭`, sc: `头`, py: `tóu`, en: `Head` },
+          { id: `b2`, tc: `頭髮`, sc: `头发`, py: `tóufa`, en: `Hair` },
+          { id: `b3`, tc: `眼睛`, sc: `眼睛`, py: `yǎnjing`, en: `Eyes` },
+          { id: `b4`, tc: `耳朵`, sc: `耳朵`, py: `ěrduo`, en: `Ears` },
+          { id: `b5`, tc: `鼻子`, sc: `鼻子`, py: `bízi`, en: `Nose` },
+          { id: `b6`, tc: `嘴巴`, sc: `嘴巴`, py: `zuǐba`, en: `Mouth` },
+          { id: `b7`, tc: `牙齒`, sc: `牙齿`, py: `yáchǐ`, en: `Teeth` },
+          { id: `b8`, tc: `臉`, sc: `脸`, py: `liǎn`, en: `Face` },
+          { id: `b9`, tc: `脖子`, sc: `脖子`, py: `bózi`, en: `Neck` },
+          { id: `b10`, tc: `肩膀`, sc: `肩膀`, py: `jiānbǎng`, en: `Shoulders` },
+          { id: `b11`, tc: `手`, sc: `手`, py: `shǒu`, en: `Hand` },
+          { id: `b12`, tc: `手指`, sc: `手指`, py: `shǒuzhǐ`, en: `Finger` },
+          { id: `b13`, tc: `肚子`, sc: `肚子`, py: `dùzi`, en: `Belly` },
+          { id: `b14`, tc: `背`, sc: `背`, py: `bèi`, en: `Back` },
+          { id: `b15`, tc: `腿`, sc: `腿`, py: `tuǐ`, en: `Leg` },
+          { id: `b16`, tc: `腳`, sc: `脚`, py: `jiǎo`, en: `Foot` }
+        ]
+      },
+      {
+        id: `time`,
+        en: `Days, Months, Seasons & Time`,
+        tc: `時間與日期`,
+        sc: `时间与日期`,
+        words: [
+          { id: `t1`, tc: `今天`, sc: `今天`, py: `jīntiān`, en: `Today` },
+          { id: `t2`, tc: `明天`, sc: `明天`, py: `míngtiān`, en: `Tomorrow` },
+          { id: `t3`, tc: `昨天`, sc: `昨天`, py: `zuótiān`, en: `Yesterday` },
+          { id: `t4`, tc: `星期一`, sc: `星期一`, py: `xīngqīyī`, en: `Monday` },
+          { id: `t5`, tc: `星期六`, sc: `星期六`, py: `xīngqīliù`, en: `Saturday` },
+          { id: `t6`, tc: `星期天`, sc: `星期天`, py: `xīngqītiān`, en: `Sunday` },
+          { id: `t7`, tc: `週末`, sc: `周末`, py: `zhōumò`, en: `Weekend` },
+          { id: `t8`, tc: `月`, sc: `月`, py: `yuè`, en: `Month` },
+          { id: `t9`, tc: `年`, sc: `年`, py: `nián`, en: `Year` },
+          { id: `t10`, tc: `春天`, sc: `春天`, py: `chūntiān`, en: `Spring` },
+          { id: `t11`, tc: `夏天`, sc: `夏天`, py: `xiàtiān`, en: `Summer` },
+          { id: `t12`, tc: `秋天`, sc: `秋天`, py: `qiūtiān`, en: `Autumn` },
+          { id: `t13`, tc: `冬天`, sc: `冬天`, py: `dōngtiān`, en: `Winter` },
+          { id: `t14`, tc: `早上`, sc: `早上`, py: `zǎoshang`, en: `Morning` },
+          { id: `t15`, tc: `中午`, sc: `中午`, py: `zhōngwǔ`, en: `Noon` },
+          { id: `t16`, tc: `晚上`, sc: `晚上`, py: `wǎnshang`, en: `Evening` },
+          { id: `t17`, tc: `小時`, sc: `小时`, py: `xiǎoshí`, en: `Hour` },
+          { id: `t18`, tc: `分鐘`, sc: `分钟`, py: `fēnzhōng`, en: `Minute` }
+        ]
+      },
+      {
+        id: `weather`,
+        en: `Weather`,
+        tc: `天氣`,
+        sc: `天气`,
+        words: [
+          { id: `w1`, tc: `天氣`, sc: `天气`, py: `tiānqì`, en: `Weather` },
+          { id: `w2`, tc: `晴天`, sc: `晴天`, py: `qíngtiān`, en: `Sunny day` },
+          { id: `w3`, tc: `陰天`, sc: `阴天`, py: `yīntiān`, en: `Cloudy day` },
+          { id: `w4`, tc: `下雨`, sc: `下雨`, py: `xiàyǔ`, en: `Rain` },
+          { id: `w5`, tc: `下雪`, sc: `下雪`, py: `xiàxuě`, en: `Snow` },
+          { id: `w6`, tc: `颳風`, sc: `刮风`, py: `guāfēng`, en: `Windy` },
+          { id: `w7`, tc: `打雷`, sc: `打雷`, py: `dǎléi`, en: `Thunder` },
+          { id: `w8`, tc: `閃電`, sc: `闪电`, py: `shǎndiàn`, en: `Lightning` },
+          { id: `w9`, tc: `彩虹`, sc: `彩虹`, py: `cǎihóng`, en: `Rainbow` },
+          { id: `w10`, tc: `熱`, sc: `热`, py: `rè`, en: `Hot` },
+          { id: `w11`, tc: `冷`, sc: `冷`, py: `lěng`, en: `Cold` },
+          { id: `w12`, tc: `溫暖`, sc: `温暖`, py: `wēnnuǎn`, en: `Warm` },
+          { id: `w13`, tc: `涼爽`, sc: `凉爽`, py: `liángshuǎng`, en: `Cool` },
+          { id: `w14`, tc: `霧`, sc: `雾`, py: `wù`, en: `Fog` }
+        ]
+      },
+      {
+        id: `activities`,
+        en: `After-School & Outdoor Activities`,
+        tc: `課餘與戶外活動`,
+        sc: `课余与户外活动`,
+        words: [
+          { id: `a1`, tc: `踢足球`, sc: `踢足球`, py: `tī zúqiú`, en: `Play soccer` },
+          { id: `a2`, tc: `打籃球`, sc: `打篮球`, py: `dǎ lánqiú`, en: `Play basketball` },
+          { id: `a3`, tc: `游泳`, sc: `游泳`, py: `yóuyǒng`, en: `Swim` },
+          { id: `a4`, tc: `跑步`, sc: `跑步`, py: `pǎobù`, en: `Run` },
+          { id: `a5`, tc: `騎單車`, sc: `骑单车`, py: `qí dānchē`, en: `Ride a bicycle` },
+          { id: `a6`, tc: `畫畫`, sc: `画画`, py: `huàhuà`, en: `Draw / Paint` },
+          { id: `a7`, tc: `彈鋼琴`, sc: `弹钢琴`, py: `tán gāngqín`, en: `Play piano` },
+          { id: `a8`, tc: `唱歌`, sc: `唱歌`, py: `chànggē`, en: `Sing` },
+          { id: `a9`, tc: `跳舞`, sc: `跳舞`, py: `tiàowǔ`, en: `Dance` },
+          { id: `a10`, tc: `看書`, sc: `看书`, py: `kànshū`, en: `Read a book` },
+          { id: `a11`, tc: `放風箏`, sc: `放风筝`, py: `fàng fēngzheng`, en: `Fly a kite` },
+          { id: `a12`, tc: `爬山`, sc: `爬山`, py: `páshān`, en: `Hike` },
+          { id: `a13`, tc: `露營`, sc: `露营`, py: `lùyíng`, en: `Go camping` },
+          { id: `a14`, tc: `野餐`, sc: `野餐`, py: `yěcān`, en: `Have a picnic` },
+          { id: `a15`, tc: `滑板`, sc: `滑板`, py: `huábǎn`, en: `Skateboard` }
+        ]
+      },
+      {
+        id: `routine`,
+        en: `Daily Routine`,
+        tc: `每日作息`,
+        sc: `每日作息`,
+        words: [
+          { id: `r1`, tc: `起床`, sc: `起床`, py: `qǐchuáng`, en: `Wake up` },
+          { id: `r2`, tc: `刷牙`, sc: `刷牙`, py: `shuāyá`, en: `Brush teeth` },
+          { id: `r3`, tc: `洗臉`, sc: `洗脸`, py: `xǐliǎn`, en: `Wash face` },
+          { id: `r4`, tc: `穿衣服`, sc: `穿衣服`, py: `chuān yīfu`, en: `Get dressed` },
+          { id: `r5`, tc: `吃早餐`, sc: `吃早餐`, py: `chī zǎocān`, en: `Eat breakfast` },
+          { id: `r6`, tc: `上學`, sc: `上学`, py: `shàngxué`, en: `Go to school` },
+          { id: `r7`, tc: `上課`, sc: `上课`, py: `shàngkè`, en: `Attend class` },
+          { id: `r8`, tc: `吃午餐`, sc: `吃午餐`, py: `chī wǔcān`, en: `Eat lunch` },
+          { id: `r9`, tc: `放學`, sc: `放学`, py: `fàngxué`, en: `Finish school` },
+          { id: `r10`, tc: `寫作業`, sc: `写作业`, py: `xiě zuòyè`, en: `Do homework` },
+          { id: `r11`, tc: `吃晚餐`, sc: `吃晚餐`, py: `chī wǎncān`, en: `Eat dinner` },
+          { id: `r12`, tc: `洗澡`, sc: `洗澡`, py: `xǐzǎo`, en: `Take a bath` },
+          { id: `r13`, tc: `看電視`, sc: `看电视`, py: `kàn diànshì`, en: `Watch TV` },
+          { id: `r14`, tc: `休息`, sc: `休息`, py: `xiūxi`, en: `Take a rest` },
+          { id: `r15`, tc: `睡覺`, sc: `睡觉`, py: `shuìjiào`, en: `Go to sleep` }
+        ]
+      },
+      {
+        id: `food`,
+        en: `Food & Drinks`,
+        tc: `食物與飲料`,
+        sc: `食物与饮料`,
+        words: [
+          { id: `fd1`, tc: `米飯`, sc: `米饭`, py: `mǐfàn`, en: `Steamed rice` },
+          { id: `fd2`, tc: `麵條`, sc: `面条`, py: `miàntiáo`, en: `Noodles` },
+          { id: `fd3`, tc: `麵包`, sc: `面包`, py: `miànbāo`, en: `Bread` },
+          { id: `fd4`, tc: `餃子`, sc: `饺子`, py: `jiǎozi`, en: `Dumplings` },
+          { id: `fd5`, tc: `包子`, sc: `包子`, py: `bāozi`, en: `Steamed bun` },
+          { id: `fd6`, tc: `雞蛋`, sc: `鸡蛋`, py: `jīdàn`, en: `Egg` },
+          { id: `fd7`, tc: `雞肉`, sc: `鸡肉`, py: `jīròu`, en: `Chicken` },
+          { id: `fd8`, tc: `牛肉`, sc: `牛肉`, py: `niúròu`, en: `Beef` },
+          { id: `fd9`, tc: `魚`, sc: `鱼`, py: `yú`, en: `Fish` },
+          { id: `fd10`, tc: `湯`, sc: `汤`, py: `tāng`, en: `Soup` },
+          { id: `fd11`, tc: `水`, sc: `水`, py: `shuǐ`, en: `Water` },
+          { id: `fd12`, tc: `牛奶`, sc: `牛奶`, py: `niúnǎi`, en: `Milk` },
+          { id: `fd13`, tc: `果汁`, sc: `果汁`, py: `guǒzhī`, en: `Fruit juice` },
+          { id: `fd14`, tc: `茶`, sc: `茶`, py: `chá`, en: `Tea` },
+          { id: `fd15`, tc: `咖啡`, sc: `咖啡`, py: `kāfēi`, en: `Coffee` },
+          { id: `fd16`, tc: `豆漿`, sc: `豆浆`, py: `dòujiāng`, en: `Soy milk` }
+        ]
+      },
+      {
+        id: `produce`,
+        en: `Fruits & Vegetables`,
+        tc: `水果與蔬菜`,
+        sc: `水果与蔬菜`,
+        words: [
+          { id: `fv1`, tc: `蘋果`, sc: `苹果`, py: `píngguǒ`, en: `Apple` },
+          { id: `fv2`, tc: `香蕉`, sc: `香蕉`, py: `xiāngjiāo`, en: `Banana` },
+          { id: `fv3`, tc: `橘子`, sc: `橘子`, py: `júzi`, en: `Orange` },
+          { id: `fv4`, tc: `西瓜`, sc: `西瓜`, py: `xīguā`, en: `Watermelon` },
+          { id: `fv5`, tc: `草莓`, sc: `草莓`, py: `cǎoméi`, en: `Strawberry` },
+          { id: `fv6`, tc: `葡萄`, sc: `葡萄`, py: `pútáo`, en: `Grapes` },
+          { id: `fv7`, tc: `芒果`, sc: `芒果`, py: `mángguǒ`, en: `Mango` },
+          { id: `fv8`, tc: `鳳梨`, sc: `凤梨`, py: `fènglí`, en: `Pineapple` },
+          { id: `fv9`, tc: `番茄`, sc: `番茄`, py: `fānqié`, en: `Tomato` },
+          { id: `fv10`, tc: `胡蘿蔔`, sc: `胡萝卜`, py: `húluóbo`, en: `Carrot` },
+          { id: `fv11`, tc: `馬鈴薯`, sc: `马铃薯`, py: `mǎlíngshǔ`, en: `Potato` },
+          { id: `fv12`, tc: `青菜`, sc: `青菜`, py: `qīngcài`, en: `Leafy greens` },
+          { id: `fv13`, tc: `黃瓜`, sc: `黄瓜`, py: `huángguā`, en: `Cucumber` },
+          { id: `fv14`, tc: `玉米`, sc: `玉米`, py: `yùmǐ`, en: `Corn` },
+          { id: `fv15`, tc: `洋蔥`, sc: `洋葱`, py: `yángcōng`, en: `Onion` },
+          { id: `fv16`, tc: `蘑菇`, sc: `蘑菇`, py: `mógū`, en: `Mushroom` }
+        ]
+      },
+      {
+        id: `snacks`,
+        en: `Desserts & Snacks`,
+        tc: `甜點小吃`,
+        sc: `甜点小吃`,
+        words: [
+          { id: `sn1`, tc: `蛋糕`, sc: `蛋糕`, py: `dàngāo`, en: `Cake` },
+          { id: `sn2`, tc: `餅乾`, sc: `饼干`, py: `bǐnggān`, en: `Cookie` },
+          { id: `sn3`, tc: `冰淇淋`, sc: `冰淇淋`, py: `bīngqílín`, en: `Ice cream` },
+          { id: `sn4`, tc: `巧克力`, sc: `巧克力`, py: `qiǎokèlì`, en: `Chocolate` },
+          { id: `sn5`, tc: `糖果`, sc: `糖果`, py: `tángguǒ`, en: `Candy` },
+          { id: `sn6`, tc: `布丁`, sc: `布丁`, py: `bùdīng`, en: `Pudding` },
+          { id: `sn7`, tc: `甜甜圈`, sc: `甜甜圈`, py: `tiántiánquān`, en: `Donut` },
+          { id: `sn8`, tc: `爆米花`, sc: `爆米花`, py: `bàomǐhuā`, en: `Popcorn` },
+          { id: `sn9`, tc: `薯片`, sc: `薯片`, py: `shǔpiàn`, en: `Potato chips` },
+          { id: `sn10`, tc: `漢堡`, sc: `汉堡`, py: `hànbǎo`, en: `Hamburger` },
+          { id: `sn11`, tc: `披薩`, sc: `披萨`, py: `pīsà`, en: `Pizza` },
+          { id: `sn12`, tc: `薯條`, sc: `薯条`, py: `shǔtiáo`, en: `French fries` },
+          { id: `sn13`, tc: `珍珠奶茶`, sc: `珍珠奶茶`, py: `zhēnzhū nǎichá`, en: `Bubble tea` },
+          { id: `sn14`, tc: `三明治`, sc: `三明治`, py: `sānmíngzhì`, en: `Sandwich` }
+        ]
+      },
+      {
+        id: `animals`,
+        en: `Animals`,
+        tc: `動物`,
+        sc: `动物`,
+        words: [
+          { id: `an1`, tc: `狗`, sc: `狗`, py: `gǒu`, en: `Dog` },
+          { id: `an2`, tc: `貓`, sc: `猫`, py: `māo`, en: `Cat` },
+          { id: `an3`, tc: `兔子`, sc: `兔子`, py: `tùzi`, en: `Rabbit` },
+          { id: `an4`, tc: `鳥`, sc: `鸟`, py: `niǎo`, en: `Bird` },
+          { id: `an5`, tc: `金魚`, sc: `金鱼`, py: `jīnyú`, en: `Goldfish` },
+          { id: `an6`, tc: `烏龜`, sc: `乌龟`, py: `wūguī`, en: `Turtle` },
+          { id: `an7`, tc: `熊貓`, sc: `熊猫`, py: `xióngmāo`, en: `Panda` },
+          { id: `an8`, tc: `老虎`, sc: `老虎`, py: `lǎohǔ`, en: `Tiger` },
+          { id: `an9`, tc: `獅子`, sc: `狮子`, py: `shīzi`, en: `Lion` },
+          { id: `an10`, tc: `大象`, sc: `大象`, py: `dàxiàng`, en: `Elephant` },
+          { id: `an11`, tc: `長頸鹿`, sc: `长颈鹿`, py: `chángjǐnglù`, en: `Giraffe` },
+          { id: `an12`, tc: `猴子`, sc: `猴子`, py: `hóuzi`, en: `Monkey` },
+          { id: `an13`, tc: `熊`, sc: `熊`, py: `xióng`, en: `Bear` },
+          { id: `an14`, tc: `企鵝`, sc: `企鹅`, py: `qǐ'é`, en: `Penguin` },
+          { id: `an15`, tc: `海豚`, sc: `海豚`, py: `hǎitún`, en: `Dolphin` },
+          { id: `an16`, tc: `恐龍`, sc: `恐龙`, py: `kǒnglóng`, en: `Dinosaur` }
+        ]
+      },
+      {
+        id: `clothing`,
+        en: `Clothing`,
+        tc: `衣物`,
+        sc: `衣物`,
+        words: [
+          { id: `cl1`, tc: `衣服`, sc: `衣服`, py: `yīfu`, en: `Clothes` },
+          { id: `cl2`, tc: `上衣`, sc: `上衣`, py: `shàngyī`, en: `Shirt / Top` },
+          { id: `cl3`, tc: `褲子`, sc: `裤子`, py: `kùzi`, en: `Pants` },
+          { id: `cl4`, tc: `裙子`, sc: `裙子`, py: `qúnzi`, en: `Skirt / Dress` },
+          { id: `cl5`, tc: `外套`, sc: `外套`, py: `wàitào`, en: `Jacket / Coat` },
+          { id: `cl6`, tc: `毛衣`, sc: `毛衣`, py: `máoyī`, en: `Sweater` },
+          { id: `cl7`, tc: `T恤`, sc: `T恤`, py: `T-xù`, en: `T-shirt` },
+          { id: `cl8`, tc: `牛仔褲`, sc: `牛仔裤`, py: `niúzǎikù`, en: `Jeans` },
+          { id: `cl9`, tc: `鞋子`, sc: `鞋子`, py: `xiézi`, en: `Shoes` },
+          { id: `cl10`, tc: `襪子`, sc: `袜子`, py: `wàzi`, en: `Socks` },
+          { id: `cl11`, tc: `帽子`, sc: `帽子`, py: `màozi`, en: `Hat` },
+          { id: `cl12`, tc: `圍巾`, sc: `围巾`, py: `wéijīn`, en: `Scarf` },
+          { id: `cl13`, tc: `手套`, sc: `手套`, py: `shǒutào`, en: `Gloves` },
+          { id: `cl14`, tc: `眼鏡`, sc: `眼镜`, py: `yǎnjìng`, en: `Glasses` },
+          { id: `cl15`, tc: `背包`, sc: `背包`, py: `bēibāo`, en: `Backpack` }
+        ]
+      },
+      {
+        id: `stationery`,
+        en: `Stationery & Classroom`,
+        tc: `文具與教室`,
+        sc: `文具与教室`,
+        words: [
+          { id: `st1`, tc: `鉛筆`, sc: `铅笔`, py: `qiānbǐ`, en: `Pencil` },
+          { id: `st2`, tc: `鋼筆`, sc: `钢笔`, py: `gāngbǐ`, en: `Pen` },
+          { id: `st3`, tc: `橡皮擦`, sc: `橡皮擦`, py: `xiàngpícā`, en: `Eraser` },
+          { id: `st4`, tc: `尺子`, sc: `尺子`, py: `chǐzi`, en: `Ruler` },
+          { id: `st5`, tc: `剪刀`, sc: `剪刀`, py: `jiǎndāo`, en: `Scissors` },
+          { id: `st6`, tc: `膠水`, sc: `胶水`, py: `jiāoshuǐ`, en: `Glue` },
+          { id: `st7`, tc: `筆記本`, sc: `笔记本`, py: `bǐjìběn`, en: `Notebook` },
+          { id: `st8`, tc: `書包`, sc: `书包`, py: `shūbāo`, en: `Schoolbag` },
+          { id: `st9`, tc: `課本`, sc: `课本`, py: `kèběn`, en: `Textbook` },
+          { id: `st10`, tc: `黑板`, sc: `黑板`, py: `hēibǎn`, en: `Blackboard` },
+          { id: `st11`, tc: `粉筆`, sc: `粉笔`, py: `fěnbǐ`, en: `Chalk` },
+          { id: `st12`, tc: `課桌`, sc: `课桌`, py: `kèzhuō`, en: `Desk` },
+          { id: `st13`, tc: `椅子`, sc: `椅子`, py: `yǐzi`, en: `Chair` },
+          { id: `st14`, tc: `教室`, sc: `教室`, py: `jiàoshì`, en: `Classroom` },
+          { id: `st15`, tc: `地圖`, sc: `地图`, py: `dìtú`, en: `Map` }
+        ]
+      },
+      {
+        id: `subjects`,
+        en: `School Subjects`,
+        tc: `學校科目`,
+        sc: `学校科目`,
+        words: [
+          { id: `sb1`, tc: `中文`, sc: `中文`, py: `Zhōngwén`, en: `Chinese` },
+          { id: `sb2`, tc: `英文`, sc: `英文`, py: `Yīngwén`, en: `English` },
+          { id: `sb3`, tc: `數學`, sc: `数学`, py: `shùxué`, en: `Math` },
+          { id: `sb4`, tc: `科學`, sc: `科学`, py: `kēxué`, en: `Science` },
+          { id: `sb5`, tc: `歷史`, sc: `历史`, py: `lìshǐ`, en: `History` },
+          { id: `sb6`, tc: `地理`, sc: `地理`, py: `dìlǐ`, en: `Geography` },
+          { id: `sb7`, tc: `音樂`, sc: `音乐`, py: `yīnyuè`, en: `Music` },
+          { id: `sb8`, tc: `美術`, sc: `美术`, py: `měishù`, en: `Art` },
+          { id: `sb9`, tc: `體育`, sc: `体育`, py: `tǐyù`, en: `P.E. / Sports` },
+          { id: `sb10`, tc: `電腦`, sc: `电脑`, py: `diànnǎo`, en: `Computer science` },
+          { id: `sb11`, tc: `生物`, sc: `生物`, py: `shēngwù`, en: `Biology` },
+          { id: `sb12`, tc: `化學`, sc: `化学`, py: `huàxué`, en: `Chemistry` },
+          { id: `sb13`, tc: `物理`, sc: `物理`, py: `wùlǐ`, en: `Physics` },
+          { id: `sb14`, tc: `社會`, sc: `社会`, py: `shèhuì`, en: `Social studies` }
+        ]
+      },
+      {
+        id: `professions`,
+        en: `Professions`,
+        tc: `職業`,
+        sc: `职业`,
+        words: [
+          { id: `pr1`, tc: `老師`, sc: `老师`, py: `lǎoshī`, en: `Teacher` },
+          { id: `pr2`, tc: `學生`, sc: `学生`, py: `xuéshēng`, en: `Student` },
+          { id: `pr3`, tc: `醫生`, sc: `医生`, py: `yīshēng`, en: `Doctor` },
+          { id: `pr4`, tc: `護士`, sc: `护士`, py: `hùshi`, en: `Nurse` },
+          { id: `pr5`, tc: `警察`, sc: `警察`, py: `jǐngchá`, en: `Police officer` },
+          { id: `pr6`, tc: `消防員`, sc: `消防员`, py: `xiāofángyuán`, en: `Firefighter` },
+          { id: `pr7`, tc: `廚師`, sc: `厨师`, py: `chúshī`, en: `Chef` },
+          { id: `pr8`, tc: `司機`, sc: `司机`, py: `sījī`, en: `Driver` },
+          { id: `pr9`, tc: `農夫`, sc: `农夫`, py: `nóngfū`, en: `Farmer` },
+          { id: `pr10`, tc: `畫家`, sc: `画家`, py: `huàjiā`, en: `Painter / Artist` },
+          { id: `pr11`, tc: `歌手`, sc: `歌手`, py: `gēshǒu`, en: `Singer` },
+          { id: `pr12`, tc: `演員`, sc: `演员`, py: `yǎnyuán`, en: `Actor` },
+          { id: `pr13`, tc: `科學家`, sc: `科学家`, py: `kēxuéjiā`, en: `Scientist` },
+          { id: `pr14`, tc: `工程師`, sc: `工程师`, py: `gōngchéngshī`, en: `Engineer` },
+          { id: `pr15`, tc: `太空人`, sc: `太空人`, py: `tàikōngrén`, en: `Astronaut` }
+        ]
+      },
+      {
+        id: `directions`,
+        en: `Directions & Positions`,
+        tc: `方位詞`,
+        sc: `方位词`,
+        words: [
+          { id: `dr1`, tc: `上`, sc: `上`, py: `shàng`, en: `Up / Above` },
+          { id: `dr2`, tc: `下`, sc: `下`, py: `xià`, en: `Down / Below` },
+          { id: `dr3`, tc: `左`, sc: `左`, py: `zuǒ`, en: `Left` },
+          { id: `dr4`, tc: `右`, sc: `右`, py: `yòu`, en: `Right` },
+          { id: `dr5`, tc: `前面`, sc: `前面`, py: `qiánmiàn`, en: `In front` },
+          { id: `dr6`, tc: `後面`, sc: `后面`, py: `hòumiàn`, en: `Behind` },
+          { id: `dr7`, tc: `裡面`, sc: `里面`, py: `lǐmiàn`, en: `Inside` },
+          { id: `dr8`, tc: `外面`, sc: `外面`, py: `wàimiàn`, en: `Outside` },
+          { id: `dr9`, tc: `旁邊`, sc: `旁边`, py: `pángbiān`, en: `Beside` },
+          { id: `dr10`, tc: `中間`, sc: `中间`, py: `zhōngjiān`, en: `In the middle` },
+          { id: `dr11`, tc: `東`, sc: `东`, py: `dōng`, en: `East` },
+          { id: `dr12`, tc: `南`, sc: `南`, py: `nán`, en: `South` },
+          { id: `dr13`, tc: `西`, sc: `西`, py: `xī`, en: `West` },
+          { id: `dr14`, tc: `北`, sc: `北`, py: `běi`, en: `North` }
+        ]
+      },
+      {
+        id: `shapes_colors`,
+        en: `Shapes & Colors`,
+        tc: `形狀與顏色`,
+        sc: `形状与颜色`,
+        words: [
+          { id: `sc1`, tc: `圓形`, sc: `圆形`, py: `yuánxíng`, en: `Circle` },
+          { id: `sc2`, tc: `正方形`, sc: `正方形`, py: `zhèngfāngxíng`, en: `Square` },
+          { id: `sc3`, tc: `長方形`, sc: `长方形`, py: `chángfāngxíng`, en: `Rectangle` },
+          { id: `sc4`, tc: `三角形`, sc: `三角形`, py: `sānjiǎoxíng`, en: `Triangle` },
+          { id: `sc5`, tc: `星形`, sc: `星形`, py: `xīngxíng`, en: `Star` },
+          { id: `sc6`, tc: `愛心`, sc: `爱心`, py: `àixīn`, en: `Heart` },
+          { id: `sc7`, tc: `紅色`, sc: `红色`, py: `hóngsè`, en: `Red` },
+          { id: `sc8`, tc: `藍色`, sc: `蓝色`, py: `lánsè`, en: `Blue` },
+          { id: `sc9`, tc: `黃色`, sc: `黄色`, py: `huángsè`, en: `Yellow` },
+          { id: `sc10`, tc: `綠色`, sc: `绿色`, py: `lǜsè`, en: `Green` },
+          { id: `sc11`, tc: `橘色`, sc: `橘色`, py: `júsè`, en: `Orange` },
+          { id: `sc12`, tc: `紫色`, sc: `紫色`, py: `zǐsè`, en: `Purple` },
+          { id: `sc13`, tc: `粉紅色`, sc: `粉红色`, py: `fěnhóngsè`, en: `Pink` },
+          { id: `sc14`, tc: `黑色`, sc: `黑色`, py: `hēisè`, en: `Black` },
+          { id: `sc15`, tc: `白色`, sc: `白色`, py: `báisè`, en: `White` },
+          { id: `sc16`, tc: `棕色`, sc: `棕色`, py: `zōngsè`, en: `Brown` }
+        ]
+      },
+      {
+        id: `emotions`,
+        en: `Emotions & Feelings`,
+        tc: `心情`,
+        sc: `心情`,
+        words: [
+          { id: `em1`, tc: `開心`, sc: `开心`, py: `kāixīn`, en: `Happy` },
+          { id: `em2`, tc: `快樂`, sc: `快乐`, py: `kuàilè`, en: `Joyful` },
+          { id: `em3`, tc: `難過`, sc: `难过`, py: `nánguò`, en: `Sad` },
+          { id: `em4`, tc: `生氣`, sc: `生气`, py: `shēngqì`, en: `Angry` },
+          { id: `em5`, tc: `害怕`, sc: `害怕`, py: `hàipà`, en: `Scared` },
+          { id: `em6`, tc: `緊張`, sc: `紧张`, py: `jǐnzhāng`, en: `Nervous` },
+          { id: `em7`, tc: `興奮`, sc: `兴奋`, py: `xīngfèn`, en: `Excited` },
+          { id: `em8`, tc: `驚訝`, sc: `惊讶`, py: `jīngyà`, en: `Surprised` },
+          { id: `em9`, tc: `累`, sc: `累`, py: `lèi`, en: `Tired` },
+          { id: `em10`, tc: `睏`, sc: `困`, py: `kùn`, en: `Sleepy` },
+          { id: `em11`, tc: `無聊`, sc: `无聊`, py: `wúliáo`, en: `Bored` },
+          { id: `em12`, tc: `害羞`, sc: `害羞`, py: `hàixiū`, en: `Shy` },
+          { id: `em13`, tc: `擔心`, sc: `担心`, py: `dānxīn`, en: `Worried` },
+          { id: `em14`, tc: `驕傲`, sc: `骄傲`, py: `jiāo'ào`, en: `Proud` }
+        ]
+      },
+      {
+        id: `birthday`,
+        en: `Birthday Party`,
+        tc: `生日派對`,
+        sc: `生日派对`,
+        words: [
+          { id: `bp1`, tc: `生日`, sc: `生日`, py: `shēngrì`, en: `Birthday` },
+          { id: `bp2`, tc: `派對`, sc: `派对`, py: `pàiduì`, en: `Party` },
+          { id: `bp3`, tc: `禮物`, sc: `礼物`, py: `lǐwù`, en: `Gift` },
+          { id: `bp4`, tc: `氣球`, sc: `气球`, py: `qìqiú`, en: `Balloon` },
+          { id: `bp5`, tc: `蠟燭`, sc: `蜡烛`, py: `làzhú`, en: `Candle` },
+          { id: `bp6`, tc: `生日快樂`, sc: `生日快乐`, py: `shēngrì kuàilè`, en: `Happy birthday` },
+          { id: `bp7`, tc: `邀請卡`, sc: `邀请卡`, py: `yāoqǐngkǎ`, en: `Invitation card` },
+          { id: `bp8`, tc: `彩帶`, sc: `彩带`, py: `cǎidài`, en: `Ribbon / Streamer` },
+          { id: `bp9`, tc: `許願`, sc: `许愿`, py: `xǔyuàn`, en: `Make a wish` },
+          { id: `bp10`, tc: `吹蠟燭`, sc: `吹蜡烛`, py: `chuī làzhú`, en: `Blow out candles` },
+          { id: `bp11`, tc: `切蛋糕`, sc: `切蛋糕`, py: `qiē dàngāo`, en: `Cut the cake` },
+          { id: `bp12`, tc: `朋友`, sc: `朋友`, py: `péngyou`, en: `Friend` },
+          { id: `bp13`, tc: `遊戲`, sc: `游戏`, py: `yóuxì`, en: `Game` },
+          { id: `bp14`, tc: `驚喜`, sc: `惊喜`, py: `jīngxǐ`, en: `Surprise` }
+        ]
+      },
+      {
+        id: `chores`,
+        en: `Chores`,
+        tc: `家務`,
+        sc: `家务`,
+        words: [
+          { id: `ch1`, tc: `做家務`, sc: `做家务`, py: `zuò jiāwù`, en: `Do chores` },
+          { id: `ch2`, tc: `掃地`, sc: `扫地`, py: `sǎodì`, en: `Sweep the floor` },
+          { id: `ch3`, tc: `拖地`, sc: `拖地`, py: `tuōdì`, en: `Mop the floor` },
+          { id: `ch4`, tc: `洗碗`, sc: `洗碗`, py: `xǐwǎn`, en: `Wash dishes` },
+          { id: `ch5`, tc: `洗衣服`, sc: `洗衣服`, py: `xǐ yīfu`, en: `Do laundry` },
+          { id: `ch6`, tc: `摺衣服`, sc: `折衣服`, py: `zhé yīfu`, en: `Fold clothes` },
+          { id: `ch7`, tc: `擦桌子`, sc: `擦桌子`, py: `cā zhuōzi`, en: `Wipe the table` },
+          { id: `ch8`, tc: `倒垃圾`, sc: `倒垃圾`, py: `dào lājī`, en: `Take out trash` },
+          { id: `ch9`, tc: `整理房間`, sc: `整理房间`, py: `zhěnglǐ fángjiān`, en: `Tidy the room` },
+          { id: `ch10`, tc: `吸塵`, sc: `吸尘`, py: `xīchén`, en: `Vacuum` },
+          { id: `ch11`, tc: `澆花`, sc: `浇花`, py: `jiāohuā`, en: `Water plants` },
+          { id: `ch12`, tc: `做飯`, sc: `做饭`, py: `zuòfàn`, en: `Cook a meal` },
+          { id: `ch13`, tc: `鋪床`, sc: `铺床`, py: `pūchuáng`, en: `Make the bed` },
+          { id: `ch14`, tc: `餵寵物`, sc: `喂宠物`, py: `wèi chǒngwù`, en: `Feed the pet` }
+        ]
+      },
+      {
+        id: `travel`,
+        en: `Travel & Transportation`,
+        tc: `旅行與交通工具`,
+        sc: `旅行与交通工具`,
+        words: [
+          { id: `tr1`, tc: `旅行`, sc: `旅行`, py: `lǚxíng`, en: `Travel` },
+          { id: `tr2`, tc: `汽車`, sc: `汽车`, py: `qìchē`, en: `Car` },
+          { id: `tr3`, tc: `巴士`, sc: `巴士`, py: `bāshì`, en: `Bus` },
+          { id: `tr4`, tc: `火車`, sc: `火车`, py: `huǒchē`, en: `Train` },
+          { id: `tr5`, tc: `高鐵`, sc: `高铁`, py: `gāotiě`, en: `High-speed rail` },
+          { id: `tr6`, tc: `地鐵`, sc: `地铁`, py: `dìtiě`, en: `Subway` },
+          { id: `tr7`, tc: `飛機`, sc: `飞机`, py: `fēijī`, en: `Airplane` },
+          { id: `tr8`, tc: `船`, sc: `船`, py: `chuán`, en: `Boat / Ship` },
+          { id: `tr9`, tc: `自行車`, sc: `自行车`, py: `zìxíngchē`, en: `Bicycle` },
+          { id: `tr10`, tc: `摩托車`, sc: `摩托车`, py: `mótuōchē`, en: `Motorcycle` },
+          { id: `tr11`, tc: `護照`, sc: `护照`, py: `hùzhào`, en: `Passport` },
+          { id: `tr12`, tc: `行李箱`, sc: `行李箱`, py: `xínglǐxiāng`, en: `Suitcase` },
+          { id: `tr13`, tc: `車票`, sc: `车票`, py: `chēpiào`, en: `Ticket` },
+          { id: `tr14`, tc: `旅館`, sc: `旅馆`, py: `lǚguǎn`, en: `Hotel` },
+          { id: `tr15`, tc: `路線`, sc: `路线`, py: `lùxiàn`, en: `Route` }
+        ]
+      },
+      {
+        id: `household`,
+        en: `Household Items`,
+        tc: `家居用品`,
+        sc: `家居用品`,
+        words: [
+          { id: `hh1`, tc: `沙發`, sc: `沙发`, py: `shāfā`, en: `Sofa` },
+          { id: `hh2`, tc: `桌子`, sc: `桌子`, py: `zhuōzi`, en: `Table` },
+          { id: `hh3`, tc: `床`, sc: `床`, py: `chuáng`, en: `Bed` },
+          { id: `hh4`, tc: `枕頭`, sc: `枕头`, py: `zhěntou`, en: `Pillow` },
+          { id: `hh5`, tc: `棉被`, sc: `棉被`, py: `miánbèi`, en: `Blanket / Quilt` },
+          { id: `hh6`, tc: `檯燈`, sc: `台灯`, py: `táidēng`, en: `Desk lamp` },
+          { id: `hh7`, tc: `時鐘`, sc: `时钟`, py: `shízhōng`, en: `Clock` },
+          { id: `hh8`, tc: `鏡子`, sc: `镜子`, py: `jìngzi`, en: `Mirror` },
+          { id: `hh9`, tc: `鑰匙`, sc: `钥匙`, py: `yàoshi`, en: `Key` },
+          { id: `hh10`, tc: `門`, sc: `门`, py: `mén`, en: `Door` },
+          { id: `hh11`, tc: `窗戶`, sc: `窗户`, py: `chuānghù`, en: `Window` },
+          { id: `hh12`, tc: `冰箱`, sc: `冰箱`, py: `bīngxiāng`, en: `Refrigerator` },
+          { id: `hh13`, tc: `洗衣機`, sc: `洗衣机`, py: `xǐyījī`, en: `Washing machine` },
+          { id: `hh14`, tc: `空調`, sc: `空调`, py: `kōngtiáo`, en: `Air conditioner` },
+          { id: `hh15`, tc: `電視`, sc: `电视`, py: `diànshì`, en: `Television` }
+        ]
+      },
+      {
+        id: `insects_farm`,
+        en: `Insects & Farm`,
+        tc: `昆蟲與農場`,
+        sc: `昆虫与农场`,
+        words: [
+          { id: `if1`, tc: `蝴蝶`, sc: `蝴蝶`, py: `húdié`, en: `Butterfly` },
+          { id: `if2`, tc: `蜜蜂`, sc: `蜜蜂`, py: `mìfēng`, en: `Bee` },
+          { id: `if3`, tc: `螞蟻`, sc: `蚂蚁`, py: `mǎyǐ`, en: `Ant` },
+          { id: `if4`, tc: `瓢蟲`, sc: `瓢虫`, py: `piáochóng`, en: `Ladybug` },
+          { id: `if5`, tc: `蜻蜓`, sc: `蜻蜓`, py: `qīngtíng`, en: `Dragonfly` },
+          { id: `if6`, tc: `蚊子`, sc: `蚊子`, py: `wénzi`, en: `Mosquito` },
+          { id: `if7`, tc: `蜘蛛`, sc: `蜘蛛`, py: `zhīzhū`, en: `Spider` },
+          { id: `if8`, tc: `蝸牛`, sc: `蜗牛`, py: `wōniú`, en: `Snail` },
+          { id: `if9`, tc: `農場`, sc: `农场`, py: `nóngchǎng`, en: `Farm` },
+          { id: `if10`, tc: `牛`, sc: `牛`, py: `niú`, en: `Cow` },
+          { id: `if11`, tc: `豬`, sc: `猪`, py: `zhū`, en: `Pig` },
+          { id: `if12`, tc: `羊`, sc: `羊`, py: `yáng`, en: `Sheep` },
+          { id: `if13`, tc: `馬`, sc: `马`, py: `mǎ`, en: `Horse` },
+          { id: `if14`, tc: `公雞`, sc: `公鸡`, py: `gōngjī`, en: `Rooster` },
+          { id: `if15`, tc: `鴨子`, sc: `鸭子`, py: `yāzi`, en: `Duck` },
+          { id: `if16`, tc: `青蛙`, sc: `青蛙`, py: `qīngwā`, en: `Frog` }
+        ]
+      }
+    ];
+
+    // Flatten all words with unit references
+    const ALL_WORDS = [];
+    VOCAB_UNITS.forEach((unit, uIdx) => {
+      unit.words.forEach((w) => {
+        ALL_WORDS.push({
+          ...w,
+          unitId: unit.id,
+          unitEn: unit.en,
+          unitTc: unit.tc,
+          unitSc: unit.sc,
+          unitIndex: uIdx
+        });
+      });
+    });
+
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+    const appState = {
+      script: `tc`,
+      mode: `units`,
+      activeUnitId: `places`,
+      showDirectoryOverview: false,
+      searchQuery: ``,
+      studyOptions: {
+        hidePinyin: false,
+        hideEnglish: false,
+        unmasteredOnly: false
+      },
+      revealedCards: {},
+      masteredIds: [],
+      quizStats: {
+        answered: 0,
+        correct: 0
+      },
+      unitQuizOpen: false,
+      unitQuiz: null,
+      reviewQuiz: null
+    };
+
+    // =========================================================================
+    // PERSISTENCE HELPERS (notebookAppApi)
+    // =========================================================================
+    async function saveAppState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
+      try {
+        await window.notebookAppApi.setAppState({
+          script: appState.script,
+          activeUnitId: appState.activeUnitId,
+          masteredIds: appState.masteredIds,
+          quizStats: appState.quizStats
+        });
+      } catch (e) {
+        // Ignore transient save errors cleanly
+      }
+    }
+
+    async function loadAppState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.getAppState !== `function`) return;
+      try {
+        const saved = await window.notebookAppApi.getAppState();
+        if (saved && typeof saved === `object`) {
+          if (saved.script === `tc` || saved.script === `sc`) appState.script = saved.script;
+          if (saved.activeUnitId && VOCAB_UNITS.some((u) => u.id === saved.activeUnitId)) {
+            appState.activeUnitId = saved.activeUnitId;
+          }
+          if (Array.isArray(saved.masteredIds)) {
+            appState.masteredIds = saved.masteredIds.filter((id) => typeof id === `string`);
+          }
+          if (saved.quizStats && typeof saved.quizStats.answered === `number` && typeof saved.quizStats.correct === `number`) {
+            appState.quizStats = {
+              answered: saved.quizStats.answered,
+              correct: saved.quizStats.correct
+            };
+          }
+        }
+      } catch (e) {
+        // Use defaults if state unavailable
+      }
+    }
+
+    // =========================================================================
+    // UTILITY FUNCTIONS
+    // =========================================================================
+    function getZh(item) {
+      return appState.script === `sc` ? item.sc : item.tc;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = temp;
+      }
+      return copy;
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    // =========================================================================
+    // SCRIPT & VIEW MODE HANDLERS (Hoisted function declarations)
+    // =========================================================================
+    function setScriptMode(mode) {
+      appState.script = mode === `sc` ? `sc` : `tc`;
+      document.documentElement.setAttribute(`data-script`, appState.script);
+      renderAll();
+      saveAppState();
+    }
+
+    function setAppMode(mode) {
+      appState.mode = mode === `review` ? `review` : `units`;
+      appState.showDirectoryOverview = false;
+      renderAll();
+      const target = document.getElementById(appState.mode === `review` ? `view-review` : `view-units`);
+      if (target) target.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    function jumpToActiveUnit() {
+      appState.mode = `units`;
+      appState.showDirectoryOverview = false;
+      renderAll();
+      const banner = document.getElementById(`active-unit-banner`);
+      if (banner) banner.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    function selectUnit(unitId) {
+      appState.activeUnitId = unitId;
+      appState.mode = `units`;
+      appState.showDirectoryOverview = false;
+      appState.searchQuery = ``;
+      appState.unitQuizOpen = false;
+      appState.unitQuiz = null;
+      const searchInput = document.getElementById(`vocab-search-input`);
+      if (searchInput) searchInput.value = ``;
+      renderAll();
+      saveAppState();
+      const banner = document.getElementById(`active-unit-banner`);
+      if (banner) banner.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+    }
+
+    function selectUnitFromDropdown(unitId) {
+      if (unitId) selectUnit(unitId);
+    }
+
+    function navigateUnit(delta) {
+      const idx = VOCAB_UNITS.findIndex((u) => u.id === appState.activeUnitId);
+      const nextIdx = (idx + delta + VOCAB_UNITS.length) % VOCAB_UNITS.length;
+      selectUnit(VOCAB_UNITS[nextIdx].id);
+    }
+
+    function showAllDirectory() {
+      appState.mode = `units`;
+      appState.showDirectoryOverview = true;
+      renderAll();
+      const sec = document.getElementById(`all-directory-section`);
+      if (sec) sec.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    function closeAllDirectory() {
+      appState.showDirectoryOverview = false;
+      renderAll();
+    }
+
+    function handleSearchInput(val) {
+      appState.searchQuery = val.trim();
+      appState.showDirectoryOverview = false;
+      renderWorkspaceCards();
+      const clearBtn = document.getElementById(`btn-clear-search`);
+      if (clearBtn) {
+        if (appState.searchQuery) clearBtn.classList.remove(`hidden`);
+        else clearBtn.classList.add(`hidden`);
+      }
+    }
+
+    function clearSearch() {
+      appState.searchQuery = ``;
+      const input = document.getElementById(`vocab-search-input`);
+      if (input) input.value = ``;
+      const clearBtn = document.getElementById(`btn-clear-search`);
+      if (clearBtn) clearBtn.classList.add(`hidden`);
+      renderWorkspaceCards();
+    }
+
+    function toggleStudyOption(key) {
+      appState.studyOptions[key] = !appState.studyOptions[key];
+      appState.revealedCards = {};
+      renderStudyToggles();
+      renderWorkspaceCards();
+    }
+
+    function revealCardField(wordId, field) {
+      if (!appState.revealedCards[wordId]) appState.revealedCards[wordId] = {};
+      appState.revealedCards[wordId][field] = true;
+      renderWorkspaceCards();
+    }
+
+    function resetFilters() {
+      appState.searchQuery = ``;
+      appState.studyOptions.unmasteredOnly = false;
+      const input = document.getElementById(`vocab-search-input`);
+      if (input) input.value = ``;
+      const clearBtn = document.getElementById(`btn-clear-search`);
+      if (clearBtn) clearBtn.classList.add(`hidden`);
+      renderStudyToggles();
+      renderWorkspaceCards();
+    }
+
+    function toggleMastered(wordId) {
+      const idx = appState.masteredIds.indexOf(wordId);
+      if (idx >= 0) appState.masteredIds.splice(idx, 1);
+      else appState.masteredIds.push(wordId);
+      renderKpis();
+      renderDirectories();
+      renderWorkspaceCards();
+      saveAppState();
+    }
+
+    function speakWord(wordId) {
+      const word = ALL_WORDS.find((w) => w.id === wordId);
+      if (!word) return;
+      const note = document.getElementById(`speech-status-note`);
+      if (!(`speechSynthesis` in window)) {
+        if (note) {
+          note.textContent = `Audio pronunciation is not supported in this browser preview.`;
+          note.classList.remove(`hidden`);
+        }
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(getZh(word));
+        utter.lang = appState.script === `sc` ? `zh-CN` : `zh-TW`;
+        utter.rate = 0.85;
+        window.speechSynthesis.speak(utter);
+        if (note) {
+          note.textContent = `Pronouncing: ${getZh(word)} (${word.py})`;
+          note.classList.remove(`hidden`);
+        }
+      } catch (e) {
+        if (note) {
+          note.textContent = `Pronunciation unavailable in sandboxed audio mode.`;
+          note.classList.remove(`hidden`);
+        }
+      }
+    }
+
+    // =========================================================================
+    // QUIZ GENERATOR (Unit Mini-Quiz & Comprehensive Review)
+    // =========================================================================
+    function buildQuizQuestions(pool, count, formatMode) {
+      const picked = shuffleArray(pool).slice(0, Math.min(count, pool.length));
+      const modes = [`cn-en`, `pinyin`, `en-cn`];
+      return picked.map((word, idx) => {
+        const qType = formatMode === `mixed` ? modes[idx % modes.length] : formatMode;
+        const unitSiblings = ALL_WORDS.filter((w) => w.id !== word.id && w.unitId === word.unitId && w.tc !== word.tc && w.py !== word.py && w.en !== word.en);
+        const otherWords = ALL_WORDS.filter((w) => w.id !== word.id && w.unitId !== word.unitId && w.tc !== word.tc && w.py !== word.py && w.en !== word.en);
+        const distractors = shuffleArray(unitSiblings).concat(shuffleArray(otherWords)).slice(0, 3);
+        const options = shuffleArray([word, ...distractors]).map((opt) => ({
+          id: opt.id,
+          tc: opt.tc,
+          sc: opt.sc,
+          py: opt.py,
+          en: opt.en
+        }));
+        return {
+          word,
+          qType,
+          options,
+          selectedId: null,
+          isCorrect: null
+        };
+      });
+    }
+
+    function toggleUnitQuiz() {
+      appState.unitQuizOpen = !appState.unitQuizOpen;
+      if (appState.unitQuizOpen && !appState.unitQuiz) {
+        startUnitQuiz();
+      } else {
+        renderUnitQuiz();
+      }
+    }
+
+    function startUnitQuiz() {
+      const unit = VOCAB_UNITS.find((u) => u.id === appState.activeUnitId) || VOCAB_UNITS[0];
+      appState.unitQuizOpen = true;
+      appState.unitQuiz = {
+        unitId: unit.id,
+        questions: buildQuizQuestions(unit.words, 6, `mixed`),
+        index: 0,
+        score: 0,
+        finished: false
+      };
+      renderUnitQuiz();
+      const quizEl = document.getElementById(`unit-quiz-section`);
+      if (quizEl) quizEl.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+    }
+
+    function answerUnitQuiz(optionId) {
+      const quiz = appState.unitQuiz;
+      if (!quiz || quiz.finished) return;
+      const q = quiz.questions[quiz.index];
+      if (q.selectedId !== null) return;
+      q.selectedId = optionId;
+      q.isCorrect = optionId === q.word.id;
+      if (q.isCorrect) quiz.score += 1;
+      appState.quizStats.answered += 1;
+      if (q.isCorrect) appState.quizStats.correct += 1;
+      renderKpis();
+      renderUnitQuiz();
+      saveAppState();
+    }
+
+    function nextUnitQuizQuestion() {
+      const quiz = appState.unitQuiz;
+      if (!quiz) return;
+      if (quiz.index + 1 < quiz.questions.length) {
+        quiz.index += 1;
+      } else {
+        quiz.finished = true;
+      }
+      renderUnitQuiz();
+    }
+
+    function startComprehensiveReview() {
+      const countEl = document.getElementById(`review-count-select`);
+      const typeEl = document.getElementById(`review-type-select`);
+      const scopeEl = document.getElementById(`review-scope-select`);
+      const count = countEl ? parseInt(countEl.value, 10) : 20;
+      const formatMode = typeEl ? typeEl.value : `mixed`;
+      const scope = scopeEl ? scopeEl.value : `all`;
+
+      let pool = ALL_WORDS;
+      if (scope === `unmastered`) {
+        const unmastered = ALL_WORDS.filter((w) => !appState.masteredIds.includes(w.id));
+        if (unmastered.length >= 4) pool = unmastered;
+      }
+
+      appState.reviewQuiz = {
+        questions: buildQuizQuestions(pool, count, formatMode),
+        index: 0,
+        score: 0,
+        streak: 0,
+        bestStreak: 0,
+        finished: false
+      };
+      renderComprehensiveReview();
+    }
+
+    function answerReviewQuiz(optionId) {
+      const quiz = appState.reviewQuiz;
+      if (!quiz || quiz.finished) return;
+      const q = quiz.questions[quiz.index];
+      if (q.selectedId !== null) return;
+      q.selectedId = optionId;
+      q.isCorrect = optionId === q.word.id;
+      if (q.isCorrect) {
+        quiz.score += 1;
+        quiz.streak += 1;
+        if (quiz.streak > quiz.bestStreak) quiz.bestStreak = quiz.streak;
+      } else {
+        quiz.streak = 0;
+      }
+      appState.quizStats.answered += 1;
+      if (q.isCorrect) appState.quizStats.correct += 1;
+      renderKpis();
+      renderComprehensiveReview();
+      saveAppState();
+    }
+
+    function nextReviewQuestion() {
+      const quiz = appState.reviewQuiz;
+      if (!quiz) return;
+      if (quiz.index + 1 < quiz.questions.length) {
+        quiz.index += 1;
+      } else {
+        quiz.finished = true;
+      }
+      renderComprehensiveReview();
+    }
+
+    function resetReviewToSetup() {
+      appState.reviewQuiz = null;
+      renderComprehensiveReview();
+    }
+
+    // =========================================================================
+    // EXPORT & RESET
+    // =========================================================================
+    function exportStudySheet() {
+      const lines = [`Category,Traditional,Simplified,Pinyin,English,Mastered`];
+      ALL_WORDS.forEach((w) => {
+        const learned = appState.masteredIds.includes(w.id) ? `Yes` : `No`;
+        lines.push(`"${w.unitEn}","${w.tc}","${w.sc}","${w.py}","${w.en}","${learned}"`);
+      });
+      const csvContent = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `most-common-chinese-vocabulary.csv`
+        });
+      }
+    }
+
+    function resetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to confirm reset`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i> Reset Progress`;
+      appState.masteredIds = [];
+      appState.quizStats = { answered: 0, correct: 0 };
+      appState.unitQuiz = null;
+      appState.reviewQuiz = null;
+      renderAll();
+      saveAppState();
+    }
+
+    // =========================================================================
+    // RENDERING FUNCTIONS
+    // =========================================================================
+    function renderScriptTexts() {
+      const isSc = appState.script === `sc`;
+      const btnTc = document.getElementById(`btn-script-tc`);
+      const btnSc = document.getElementById(`btn-script-sc`);
+      if (btnTc) btnTc.classList.toggle(`active`, !isSc);
+      if (btnSc) btnSc.classList.toggle(`active`, isSc);
+
+      const glyph = document.getElementById(`brand-glyph`);
+      if (glyph) glyph.textContent = isSc ? `词` : `詞`;
+
+      const subtitle = document.getElementById(`hero-zh-subtitle`);
+      if (subtitle) {
+        subtitle.textContent = isSc
+          ? `最常用中文词汇 — A curated collection of the most common Chinese vocabulary for learners`
+          : `最常用中文詞彙 — A curated collection of the most common Chinese vocabulary for learners`;
+      }
+
+      const navRev = document.getElementById(`nav-review-label`);
+      if (navRev) navRev.textContent = isSc ? `Comprehensive Review · 总复习` : `Comprehensive Review · 總複習`;
+
+      const heroRevBtn = document.getElementById(`hero-review-btn-label`);
+      if (heroRevBtn) heroRevBtn.textContent = isSc ? `Comprehensive Review (总复习)` : `Comprehensive Review (總複習)`;
+
+      const revTitleZh = document.getElementById(`review-title-zh`);
+      if (revTitleZh) revTitleZh.textContent = isSc ? `总复习` : `總複習`;
+
+      const allDirZh = document.getElementById(`all-dir-zh`);
+      if (allDirZh) allDirZh.textContent = isSc ? `全部单元` : `全部單元`;
+
+      const footerName = document.getElementById(`footer-zh-name`);
+      if (footerName) footerName.textContent = isSc ? `最常用中文词汇` : `最常用中文詞彙`;
+    }
+
+    function renderKpis() {
+      const total = ALL_WORDS.length;
+      const mastered = appState.masteredIds.length;
+      const pct = total > 0 ? Math.round((mastered / total) * 100) : 0;
+
+      const countEl = document.getElementById(`kpi-mastered-count`);
+      if (countEl) countEl.textContent = `${mastered} / ${total}`;
+
+      const pctEl = document.getElementById(`kpi-mastered-pct`);
+      if (pctEl) pctEl.textContent = `${pct}% of core vocabulary marked as learned`;
+
+      const barEl = document.getElementById(`kpi-progress-bar`);
+      if (barEl) barEl.style.width = `${pct}%`;
+
+      const scriptVal = document.getElementById(`kpi-script-val`);
+      const scriptSub = document.getElementById(`kpi-script-sub`);
+      if (scriptVal) scriptVal.textContent = appState.script === `sc` ? `简体` : `繁體`;
+      if (scriptSub) scriptSub.textContent = appState.script === `sc` ? `Simplified Chinese` : `Traditional Chinese`;
+
+      const accVal = document.getElementById(`kpi-accuracy-val`);
+      const accSub = document.getElementById(`kpi-accuracy-sub`);
+      const { answered, correct } = appState.quizStats;
+      if (accVal) accVal.textContent = answered > 0 ? `${Math.round((correct / answered) * 100)}%` : `—`;
+      if (accSub) accSub.textContent = `${answered} question${answered === 1 ? `` : `s`} answered`;
+    }
+
+    function renderDirectories() {
+      const desktopList = document.getElementById(`desktop-unit-list`);
+      const mobileSelect = document.getElementById(`mobile-unit-select`);
+      const mobilePills = document.getElementById(`mobile-unit-pills`);
+      const overviewGrid = document.getElementById(`all-directory-grid`);
+
+      if (desktopList) {
+        desktopList.innerHTML = VOCAB_UNITS.map((u, idx) => {
+          const learnedCount = u.words.filter((w) => appState.masteredIds.includes(w.id)).length;
+          const active = u.id === appState.activeUnitId && !appState.showDirectoryOverview && appState.mode === `units`;
+          return `
+            <button type="button" class="unit-nav-btn ${active ? `active` : ``}" onclick="selectUnit('${u.id}')">
+              <span class="unit-nav-label">
+                <span class="unit-nav-en">${idx + 1}. ${escapeHtml(u.en)}</span>
+                <span class="unit-nav-zh">${escapeHtml(getZh(u))}</span>
+              </span>
+              <span class="unit-pill-count">${learnedCount}/${u.words.length}</span>
+            </button>
+          `;
+        }).join(``);
+      }
+
+      if (mobileSelect) {
+        mobileSelect.innerHTML = VOCAB_UNITS.map((u, idx) => {
+          const sel = u.id === appState.activeUnitId ? `selected` : ``;
+          return `<option value="${u.id}" ${sel}>${idx + 1}. ${escapeHtml(u.en)} (${escapeHtml(getZh(u))})</option>`;
+        }).join(``);
+      }
+
+      if (mobilePills) {
+        mobilePills.innerHTML = VOCAB_UNITS.map((u) => {
+          const active = u.id === appState.activeUnitId && !appState.showDirectoryOverview;
+          return `
+            <button type="button" class="mobile-pill ${active ? `active` : ``}" onclick="selectUnit('${u.id}')">
+              ${escapeHtml(u.en)} · ${escapeHtml(getZh(u))}
+            </button>
+          `;
+        }).join(``);
+      }
+
+      if (overviewGrid) {
+        overviewGrid.innerHTML = VOCAB_UNITS.map((u, idx) => {
+          const learnedCount = u.words.filter((w) => appState.masteredIds.includes(w.id)).length;
+          return `
+            <button type="button" class="directory-tile" onclick="selectUnit('${u.id}')">
+              <span class="unit-kicker">Unit ${idx + 1}</span>
+              <span class="directory-tile-zh">${escapeHtml(getZh(u))}</span>
+              <span class="directory-tile-en">${escapeHtml(u.en)}</span>
+              <span class="directory-tile-meta">${u.words.length} words · ${learnedCount} learned</span>
+            </button>
+          `;
+        }).join(``);
+      }
+    }
+
+    function renderStudyToggles() {
+      const hp = document.getElementById(`toggle-hide-pinyin`);
+      const he = document.getElementById(`toggle-hide-english`);
+      const uo = document.getElementById(`toggle-unmastered`);
+      if (hp) hp.classList.toggle(`active`, appState.studyOptions.hidePinyin);
+      if (he) he.classList.toggle(`active`, appState.studyOptions.hideEnglish);
+      if (uo) uo.classList.toggle(`active`, appState.studyOptions.unmasteredOnly);
+    }
+
+    function renderWorkspaceCards() {
+      const unitIdx = VOCAB_UNITS.findIndex((u) => u.id === appState.activeUnitId);
+      const unit = VOCAB_UNITS[unitIdx] || VOCAB_UNITS[0];
+      const q = appState.searchQuery.toLowerCase();
+
+      const banner = document.getElementById(`active-unit-banner`);
+      const allDirSec = document.getElementById(`all-directory-section`);
+      const grid = document.getElementById(`vocab-cards-grid`);
+      const emptyEl = document.getElementById(`vocab-empty-state`);
+      const quizSec = document.getElementById(`unit-quiz-section`);
+
+      if (allDirSec) {
+        allDirSec.classList.toggle(`hidden`, !appState.showDirectoryOverview);
+      }
+
+      if (appState.showDirectoryOverview) {
+        if (banner) banner.classList.add(`hidden`);
+        if (grid) grid.classList.add(`hidden`);
+        if (emptyEl) emptyEl.classList.add(`hidden`);
+        if (quizSec) quizSec.classList.add(`hidden`);
+        return;
+      }
+
+      if (banner) banner.classList.remove(`hidden`);
+      if (grid) grid.classList.remove(`hidden`);
+
+      let sourceWords = [];
+      if (q) {
+        sourceWords = ALL_WORDS.filter((w) =>
+          w.tc.toLowerCase().includes(q) ||
+          w.sc.toLowerCase().includes(q) ||
+          w.py.toLowerCase().includes(q) ||
+          w.en.toLowerCase().includes(q)
+        );
+      } else {
+        sourceWords = unit.words.map((w) => ({
+          ...w,
+          unitId: unit.id,
+          unitEn: unit.en,
+          unitTc: unit.tc,
+          unitSc: unit.sc
+        }));
+      }
+
+      if (appState.studyOptions.unmasteredOnly) {
+        sourceWords = sourceWords.filter((w) => !appState.masteredIds.includes(w.id));
+      }
+
+      const kickerEl = document.getElementById(`active-unit-kicker`);
+      const enEl = document.getElementById(`active-unit-en`);
+      const zhEl = document.getElementById(`active-unit-zh`);
+      const quizBtn = document.getElementById(`btn-launch-unit-quiz`);
+
+      if (q) {
+        if (kickerEl) kickerEl.textContent = `Global Search Results · ${sourceWords.length} Matches`;
+        if (enEl) enEl.textContent = `Search: "${appState.searchQuery}"`;
+        if (zhEl) zhEl.textContent = appState.script === `sc` ? `搜索结果` : `搜尋結果`;
+        if (quizBtn) quizBtn.classList.add(`hidden`);
+        if (quizSec) quizSec.classList.add(`hidden`);
+      } else {
+        if (kickerEl) kickerEl.textContent = `Unit ${unitIdx + 1} of ${VOCAB_UNITS.length} · ${unit.words.length} Words`;
+        if (enEl) enEl.textContent = unit.en;
+        if (zhEl) zhEl.textContent = getZh(unit);
+        if (quizBtn) {
+          quizBtn.classList.remove(`hidden`);
+          quizBtn.innerHTML = appState.unitQuizOpen
+            ? `<i data-lucide="x" aria-hidden="true"></i> Close Mini-Quiz`
+            : `<i data-lucide="help-circle" aria-hidden="true"></i> Unit Mini-Quiz`;
+        }
+        renderUnitQuiz();
+      }
+
+      if (!grid || !emptyEl) return;
+
+      if (sourceWords.length === 0) {
+        grid.innerHTML = ``;
+        emptyEl.classList.remove(`hidden`);
+        return;
+      }
+      emptyEl.classList.add(`hidden`);
+
+      grid.innerHTML = sourceWords.map((w) => {
+        const isMastered = appState.masteredIds.includes(w.id);
+        const rev = appState.revealedCards[w.id] || {};
+        const hidePy = appState.studyOptions.hidePinyin && !rev.py;
+        const hideEn = appState.studyOptions.hideEnglish && !rev.en;
+        const unitTagLabel = appState.script === `sc` ? `${w.unitEn} · ${w.unitSc}` : `${w.unitEn} · ${w.unitTc}`;
+
+        return `
+          <article class="vocab-card ${isMastered ? `mastered` : ``}">
+            <div class="vocab-card-top">
+              <span class="vocab-unit-tag">${escapeHtml(q ? unitTagLabel : getZh(unit))}</span>
+              <button type="button" class="speak-btn" onclick="speakWord('${w.id}')" aria-label="Listen to pronunciation for ${escapeHtml(w.en)}">
+                <i data-lucide="volume-2" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div class="vocab-body">
+              <div class="zh-word">${escapeHtml(getZh(w))}</div>
+              ${hidePy
+                ? `<button type="button" class="concealed-pill" onclick="revealCardField('${w.id}', 'py')">Reveal Pinyin</button>`
+                : `<div class="pinyin-word">${escapeHtml(w.py)}</div>`
+              }
+              ${hideEn
+                ? `<button type="button" class="concealed-pill" onclick="revealCardField('${w.id}', 'en')">Reveal English</button>`
+                : `<div class="english-word">${escapeHtml(w.en)}</div>`
+              }
+            </div>
+            <div class="vocab-card-footer">
+              <button type="button" class="master-btn ${isMastered ? `is-mastered` : ``}" onclick="toggleMastered('${w.id}')">
+                <i data-lucide="${isMastered ? `check-circle-2` : `circle`}" aria-hidden="true"></i>
+                ${isMastered ? `Learned` : `Mark Learned`}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join(``);
+
+      refreshIcons();
+    }
+
+    function renderQuizQuestionHtml(quiz, answerFnName, nextFnName, restartFnName, isReview) {
+      if (quiz.finished) {
+        const total = quiz.questions.length;
+        const pct = Math.round((quiz.score / total) * 100);
+        const missed = quiz.questions.filter((q) => !q.isCorrect);
+
+        return `
+          <div class="question-box">
+            <span class="question-type-label">Quiz Complete</span>
+            <div class="question-prompt-en">${quiz.score} / ${total} Correct (${pct}%)</div>
+            <div class="question-subhint">
+              ${isReview ? `Best streak this session: ${quiz.bestStreak} in a row.` : `Great work practicing this unit!`}
+            </div>
+          </div>
+          ${missed.length > 0 ? `
+            <div>
+              <h3 style="margin: 0 0 var(--space-sm); font-size: 1.05rem;">Words to Review (${missed.length})</h3>
+              <div class="summary-table-wrap">
+                <table class="summary-table">
+                  <thead>
+                    <tr>
+                      <th>Chinese</th>
+                      <th>Pinyin</th>
+                      <th>English</th>
+                      ${isReview ? `<th>Category</th>` : ``}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${missed.map((m) => `
+                      <tr>
+                        <td style="font-family: var(--font-zh); font-size: 1.15rem;">${escapeHtml(getZh(m.word))}</td>
+                        <td>${escapeHtml(m.word.py)}</td>
+                        <td>${escapeHtml(m.word.en)}</td>
+                        ${isReview ? `<td>${escapeHtml(m.word.unitEn)}</td>` : ``}
+                      </tr>
+                    `).join(``)}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ` : `
+            <div class="quiz-feedback correct">
+              <span>Perfect score! You answered every question accurately.</span>
+            </div>
+          `}
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            <button type="button" class="btn btn-primary" onclick="${restartFnName}()">
+              <i data-lucide="refresh-cw" aria-hidden="true"></i>
+              ${isReview ? `Configure New Review` : `Retake Unit Quiz`}
+            </button>
+            ${!isReview ? `<button type="button" class="btn btn-quiet" onclick="toggleUnitQuiz()">Close Mini-Quiz</button>` : ``}
+          </div>
+        `;
+      }
+
+      const q = quiz.questions[quiz.index];
+      const answered = q.selectedId !== null;
+      const pctDone = Math.round(((quiz.index + (answered ? 1 : 0)) / quiz.questions.length) * 100);
+
+      let typeBadge = `Chinese → English`;
+      let promptHtml = `<div class="question-prompt-zh">${escapeHtml(getZh(q.word))}</div><div class="question-subhint">Select the matching English translation</div>`;
+
+      if (q.qType === `pinyin`) {
+        typeBadge = `Pinyin Matching`;
+        promptHtml = `<div class="question-prompt-zh">${escapeHtml(getZh(q.word))}</div><div class="question-subhint">Meaning: ${escapeHtml(q.word.en)} — Choose the matching Pinyin</div>`;
+      } else if (q.qType === `en-cn`) {
+        typeBadge = `English → Chinese`;
+        promptHtml = `<div class="question-prompt-en">${escapeHtml(q.word.en)}</div><div class="question-subhint">Choose the matching Chinese characters</div>`;
+      }
+
+      return `
+        <div class="quiz-meta">
+          <span class="badge-pill">Question ${quiz.index + 1} of ${quiz.questions.length}</span>
+          <span class="badge-pill grape">${typeBadge}</span>
+          ${isReview ? `<span class="badge-pill grape">From: ${escapeHtml(q.word.unitEn)}</span>` : ``}
+          <span class="badge-pill grape">Score: ${quiz.score}</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" style="width: ${pctDone}%;"></div>
+        </div>
+        <div class="question-box">
+          <span class="question-type-label">${typeBadge}</span>
+          ${promptHtml}
+        </div>
+        <div class="options-grid">
+          ${q.options.map((opt) => {
+            let stateClass = ``;
+            let iconHtml = ``;
+            if (answered) {
+              if (opt.id === q.word.id) {
+                stateClass = `correct`;
+                iconHtml = `<i data-lucide="check-circle-2" aria-hidden="true"></i>`;
+              } else if (opt.id === q.selectedId) {
+                stateClass = `wrong`;
+                iconHtml = `<i data-lucide="x-circle" aria-hidden="true"></i>`;
+              }
+            }
+            let optLabel = escapeHtml(opt.en);
+            if (q.qType === `pinyin`) optLabel = escapeHtml(opt.py);
+            else if (q.qType === `en-cn`) optLabel = `<span class="zh-opt">${escapeHtml(getZh(opt))}</span>`;
+
+            return `
+              <button type="button" class="option-btn ${stateClass}" ${answered ? `disabled` : ``} onclick="${answerFnName}('${opt.id}')">
+                <span>${optLabel}</span>
+                ${iconHtml}
+              </button>
+            `;
+          }).join(``)}
+        </div>
+        ${answered ? `
+          <div class="quiz-feedback ${q.isCorrect ? `correct` : `wrong`}">
+            <span>
+              ${q.isCorrect ? `Correct!` : `Not quite.`}
+              Answer: <strong>${escapeHtml(getZh(q.word))}</strong> (${escapeHtml(q.word.py)}) — ${escapeHtml(q.word.en)}
+            </span>
+            <button type="button" class="btn btn-primary" onclick="${nextFnName}()">
+              ${quiz.index + 1 < quiz.questions.length ? `Next Question` : `See Results`}
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        ` : ``}
+      `;
+    }
+
+    function renderUnitQuiz() {
+      const sec = document.getElementById(`unit-quiz-section`);
+      if (!sec) return;
+      if (!appState.unitQuizOpen || !appState.unitQuiz || appState.searchQuery) {
+        sec.classList.add(`hidden`);
+        return;
+      }
+      const unit = VOCAB_UNITS.find((u) => u.id === appState.unitQuiz.unitId) || VOCAB_UNITS[0];
+      sec.classList.remove(`hidden`);
+      sec.innerHTML = `
+        <div class="quiz-header">
+          <div>
+            <span class="unit-kicker">Interactive Unit Mini-Quiz</span>
+            <h3 class="quiz-title" id="unit-quiz-heading">${escapeHtml(unit.en)} · <span style="font-family: var(--font-zh); color: var(--primary);">${escapeHtml(getZh(unit))}</span></h3>
+          </div>
+          <button type="button" class="btn btn-quiet" onclick="startUnitQuiz()">
+            <i data-lucide="shuffle" aria-hidden="true"></i>
+            New Questions
+          </button>
+        </div>
+        ${renderQuizQuestionHtml(appState.unitQuiz, `answerUnitQuiz`, `nextUnitQuizQuestion`, `startUnitQuiz`, false)}
+      `;
+      refreshIcons();
+    }
+
+    function renderComprehensiveReview() {
+      const setupPanel = document.getElementById(`review-setup-panel`);
+      const activePanel = document.getElementById(`review-active-panel`);
+      if (!setupPanel || !activePanel) return;
+
+      if (!appState.reviewQuiz) {
+        setupPanel.classList.remove(`hidden`);
+        activePanel.classList.add(`hidden`);
+        activePanel.innerHTML = ``;
+      } else {
+        setupPanel.classList.add(`hidden`);
+        activePanel.classList.remove(`hidden`);
+        activePanel.innerHTML = renderQuizQuestionHtml(
+          appState.reviewQuiz,
+          `answerReviewQuiz`,
+          `nextReviewQuestion`,
+          `resetReviewToSetup`,
+          true
+        );
+      }
+      refreshIcons();
+    }
+
+    function renderAppViews() {
+      const btnUnits = document.getElementById(`btn-mode-units`);
+      const btnReview = document.getElementById(`btn-mode-review`);
+      const viewUnits = document.getElementById(`view-units`);
+      const viewReview = document.getElementById(`view-review`);
+
+      const isReview = appState.mode === `review`;
+      if (btnUnits) btnUnits.classList.toggle(`active`, !isReview);
+      if (btnReview) btnReview.classList.toggle(`active`, isReview);
+      if (viewUnits) viewUnits.classList.toggle(`hidden`, isReview);
+      if (viewReview) viewReview.classList.toggle(`hidden`, !isReview);
+    }
+
+    function renderAll() {
+      renderScriptTexts();
+      renderAppViews();
+      renderKpis();
+      renderDirectories();
+      renderStudyToggles();
+      renderWorkspaceCards();
+      renderComprehensiveReview();
+      refreshIcons();
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    (async function initApp() {
+      await loadAppState();
+      document.documentElement.setAttribute(`data-script`, appState.script);
+      renderAll();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    })();
+  </script>
+</body>
+</html>
